@@ -126,3 +126,54 @@
 .aside__h2 {
     margin-bottom: var(--unit-3);
 }
+
+@media (max-width: 870px) {
+    .aside {
+        display: none;
+    }
+
+    .container {
+        display: block;
+    }
+
+    .header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--unit-4);
+        padding: var(--unit-4) var(--unit-5);
+    }
+
+    .logo {
+        margin-right: auto;
+    }
+
+    .header__nav {
+        width: 100%;
+        order: 999;
+    }
+
+    .header__ul {
+        justify-content: space-between;
+    }
+
+    .footer {
+        display: flex;
+        flex-direction: column;
+
+        padding: var(--unit-5);
+    }
+
+    .footer__ul {
+        flex-direction: column;
+    }
+
+    .footer__a {
+        display: block;
+        text-align: center;
+    }
+
+    .socials {
+        order: -1;
+        justify-content: center;
+    }
+}

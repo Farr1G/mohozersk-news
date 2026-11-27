@@ -12,6 +12,10 @@
     }
 }
 
+.searchbar_header {
+    display: none;
+}
+
 .searchbar_main {
     margin-bottom: var(--unit-4);
 }
