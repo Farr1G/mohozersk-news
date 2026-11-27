@@ -11,7 +11,8 @@
 .card_l {
     order: -1;
 
-    grid-column-start: span 3;
+    grid-column-start: start;
+    grid-column-end: end;
     padding: var(--unit-4);
 
     display: flex;

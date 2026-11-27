@@ -40,8 +40,17 @@
     border-radius: 0 var(--unit-2) var(--unit-2) 0;
 }
 
-.logo__img {
+#header-searchbar-input:focus {
+    border-color: var(--border-modifier);
+    box-shadow: 0 0 var(--unit-1) var(--bg-inputs-light);
+}
+
+.logo {
     height: var(--unit-5);
+}
+
+.logo__img {
+    height: 100%;
     width: auto;
     object-fit: contain;
 }
@@ -95,13 +104,14 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: var(--unit-6);
+    align-items: start;
 }
 
 .main {
     grid-column: span 3;
 
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: [start] repeat(auto-fill, minmax(240px, auto)) [end];
     gap: var(--unit-6);
 }
 
