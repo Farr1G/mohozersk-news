@@ -38,6 +38,7 @@
 }
 
 .searchbar__button {
+    height: auto;
     border-radius: 0 var(--unit-2) var(--unit-2) 0;
 }
 
