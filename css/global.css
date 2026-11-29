@@ -157,6 +157,9 @@ img {
 /* Кнопки */
 
 .button {
+    height: fit-content;
+    width: fit-content;
+
     border: 2px solid var(--border-modifier);
     border-radius: var(--unit-2);
 
