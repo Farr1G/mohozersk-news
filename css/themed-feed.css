@@ -1,0 +1,23 @@
+.theme-banner {
+    position: relative;
+    padding: var(--unit-8) var(--unit-7);
+
+    display: grid;
+    gap: var(--unit-6);
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.theme-banner__hgroup {
+    grid-column-start: 2;
+    grid-column-end: 4;
+}
+
+.theme-banner__h1 {
+    margin-bottom: var(--unit-3);
+}
+
+#theme-banner-button {
+    position: absolute;
+    bottom: var(--unit-3);
+    left: var(--unit-3);
+}

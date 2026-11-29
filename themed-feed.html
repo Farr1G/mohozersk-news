@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="keywords" content="Мохозёрск, события, новости, ОВФ ОД СМИ г. Мохозёрск">
+        <meta name="description" content="Актуальная информация о происходящем в Мохозёрске">
+        <meta name="author" content="ОВФ ОД СМИ г. Мохозёрск">
+
+        <title>ОВФ ОД СМИ г. Мохозёрск | Лента новостей Мохозёрска</title>
+        <link rel="shortcut icon" href="/data/images/favicon.png" type="image/x-icon">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,100..900&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="/css/global.css">
+        <link rel="stylesheet" href="/css/layout.css">
+        <link rel="stylesheet" href="/css/cards.css">
+        <link rel="stylesheet" href="/css/themed-feed.css">
+    </head>
+    <body class="body-text">
+        <header class="header" id="header-placeholder"></header>
+        
+        <section class="theme-banner">
+            <hgroup class="theme-banner__hgroup">
+                <h1 class="theme-banner__h1 heading"></h1>
+                <p></p>
+            </hgroup>
+            <a href="/index.html" id="theme-banner-button" class="button button_secondary button_m">В главную ленту</a>
+        </section>
+
+        <div class="container">
+            <main class="main">
+                <template id="article-card-m-template">
+                    <a href="#" class="card card_m">
+                        <img src="" alt="" class="card__image" loading="lazy">
+                        <h3 class="card__title title-m"></h3>
+                        <time datetime="" class="card__date caption"></time>
+                    </a>
+                </template>
+            </main>
+
+            <aside class="aside">
+                <template id="article-card-s-template">
+                    <a href="#" class="card card_s">
+                        <h3 class="card__title title-m"></h3>
+                        <time datetime="" class="card__date caption"></time>
+                    </a>
+                </template>
+
+                <h2 class="aside__h2 heading">Свежие новости</h2>
+            </aside>
+        </div>
+
+        <footer class="footer" id="footer-placeholder"></footer>
+
+        <script src="/js/api.js"></script>
+        <script src="/js/news-columns.js"></script>
+        <script src="/js/pages/themed-feed.js"></script>
+        <script src="/js/aside-feed-only.js"></script>
+        <script src="/js/header-and-footer.js"></script>
+    </body>
+</html>

@@ -104,3 +104,16 @@ async function getThemes() {
         return [];
     }
 }
+
+async function getThemeBannerContent(theme) {
+    try {
+        const response = await fetch("/data/theme-banners.json");
+        const parsedJSON = await response.json();
+        const themeBannerContent = parsedJSON[theme];
+
+        return themeBannerContent;
+    } catch (error) {
+        console.error(error.message);
+        return;
+    }
+}
