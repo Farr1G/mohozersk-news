@@ -1,0 +1,25 @@
+.main {
+    padding: 0 var(--unit-6);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#auth-screen {
+    padding: var(--unit-8) 0;
+}
+
+.screen__heading,
+.auth-form {
+    margin-bottom: var(--unit-5);
+}
+
+.input_form {
+    margin-bottom: var(--unit-2);
+}
+
+.form__link {
+    display: block;
+    text-align: center;
+}

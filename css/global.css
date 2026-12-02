@@ -78,6 +78,10 @@ img {
     object-fit: cover;
 }
 
+.hidden {
+    display: none;
+}
+
 /* Стили текста */
 
 .heading {
