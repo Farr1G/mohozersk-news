@@ -33,6 +33,7 @@
 }
 
 .searchbar__input {
+    margin-top: 0;
     border-radius: var(--unit-2) 0 0 var(--unit-2) !important;
     border-right: none;
 }

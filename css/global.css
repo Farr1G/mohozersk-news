@@ -212,12 +212,8 @@ img {
 
 /* Поля ввода */
 
-.input__name {
-    margin-bottom: var(--unit-1);
-}
-
 .input__description{
-    margin-bottom: var(--unit-2);
+    margin-top: var(--unit-1);
 }
 
 .input__name_required::after {
@@ -227,6 +223,7 @@ img {
 
 .input__field {
     width: 100%;
+    margin-top: var(--unit-2);
     border: 2px solid var(--border-modifier);
     border-radius: var(--unit-1);
 
