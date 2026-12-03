@@ -97,6 +97,7 @@
 .socials__img {
     height: var(--unit-7);
     aspect-ratio: 1;
+    color: var(--text-light);
 }
 
 /* MAIN & ASIDE */
