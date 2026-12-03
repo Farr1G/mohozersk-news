@@ -15,13 +15,14 @@
 
         <link rel="stylesheet" href="/css/global.css">
         <link rel="stylesheet" href="/css/layout.css">
+        <link rel="stylesheet" href="/css/cards.css">
         <link rel="stylesheet" href="/css/pages/dashboard.css">
     </head>
     <body class="body-text">
         <header class="header" id="header-placeholder"></header>
 
         <main class="main">
-            <section class="screen" id="auth-screen">
+            <section class="screen hidden" id="auth-screen">
                 <h2 class="screen__heading heading">Вход в панель управления</h2>
 
                 <form class="auth-form" id="auth-email-form">
@@ -41,7 +42,26 @@
                     <button type="submit" class="auth-send-button button button_l button_primary" id="auth-code-button">Войти</button>
                 </form>
 
-                <a href="mailto:support@ovfod.ru" class="form__link">Проблемы? — Написать техподдержке.</a>
+                <a href="mailto:support@ovfod.ru" class="form__link button button_m button_secondary">Проблемы? — Написать техподдержке.</a>
+            </section>
+            <section class="screen" id="articles-screen">
+                <h1 class="screen__heading screen__heading_articles heading">Панель управления статьями</h1>
+
+                <template id="article-card-dashboard-template">
+                    <a href="#" class="card card_m card_dashboard">
+                        <div class="card__cover">
+                            <img src="" alt="" class="card__image card__image_dashboard" loading="lazy">
+                            <span class="card__bubble">Статья дня</span>
+                            <menu class="actions">
+                                <li class="actions__li"><button class="actions__button button button_secondary button_m"><img src="/data/images/icons/edit.svg" alt="Редактировать" loading="eager" class="actions__img"></button></li>
+                                <li class="actions__li"><button class="actions__button button button_secondary button_m"><img src="/data/images/icons/star.svg" alt="Статья дня" loading="eager" class="actions__img"></button></li>
+                                <li class="actions__li"><button class="actions__button button button_secondary button_m"><img src="/data/images/icons/delete.svg" alt="Удалить" loading="eager" class="actions__img"></button></li>
+                            </menu>
+                        </div>
+                        <h3 class="card__title title-m"></h3>
+                        <time datetime="" class="card__date caption"></time>
+                    </a>
+                </template>
             </section>
         </main>
 
