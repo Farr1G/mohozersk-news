@@ -115,7 +115,7 @@
     grid-column: span 3;
 
     display: grid;
-    grid-template-columns: [start] repeat(auto-fill, minmax(240px, auto)) [end];
+    grid-template-columns: [start] repeat(auto-fill, minmax(300px, auto)) [end];
     gap: var(--unit-6);
 }
 
