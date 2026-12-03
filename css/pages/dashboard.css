@@ -24,14 +24,18 @@
     margin-bottom: var(--unit-2);
 }
 
+.auth-send-button {
+    margin-top: var(--unit-3);
+}
+
 .form__link {
     display: block;
-    margin: 0 auto;
+    text-align: center;
 }
 
 /* ARTICLES_SCREEN */
 
-#articles-screen {
+#articles-list-screen {
     width: 100%;
 
     display: grid;
@@ -48,6 +52,24 @@
     box-shadow: 0 0 var(--unit-3) var(--bg-brand);
 }
 
+.card__cover {
+    position: relative;
+}
+
+.card__bubble {
+    position: absolute;
+    top: var(--unit-3);
+    left: var(--unit-3);
+}
+
 .actions {
+    position: absolute;
+    top: var(--unit-3);
+    right: var(--unit-3);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-2);
+
     list-style: none;
 }

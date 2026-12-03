@@ -42,16 +42,21 @@
                     <button type="submit" class="auth-send-button button button_l button_primary" id="auth-code-button">Войти</button>
                 </form>
 
-                <a href="mailto:support@ovfod.ru" class="form__link button button_m button_secondary">Проблемы? — Написать техподдержке.</a>
+                <a href="mailto:support@ovfod.ru" class="form__link">Проблемы? — Написать техподдержке.</a>
             </section>
-            <section class="screen" id="articles-screen">
+            <section class="screen" id="articles-list-screen">
                 <h1 class="screen__heading screen__heading_articles heading">Панель управления статьями</h1>
 
-                <!-- <template id="article-card-dashboard-template"> -->
+                <button id="add-article-button">
+                    <img src="/data/images/icons/basil/outline/add.svg">
+                    Загузить статью
+                </button>
+
+                <template id="article-card-dashboard-template">
                     <a href="#" class="card card_m card_dashboard">
                         <div class="card__cover">
                             <img src="" alt="" class="card__image card__image_dashboard" loading="lazy">
-                            <span class="card__bubble article__tag">Статья дня</span>
+                            <span class="card__bubble article__tag hidden">Статья дня</span>
                             <menu class="actions">
                                 <li class="actions__li"><button class="actions__button button button_secondary button_m"><img src="/data/images/icons/basil/outline/edit.svg" alt="Редактировать" loading="eager" class="actions__img"></button></li>
                                 <li class="actions__li"><button class="actions__button button button_secondary button_m"><img src="/data/images/icons/basil/outline/star.svg" alt="Статья дня" loading="eager" class="actions__img"></button></li>
@@ -61,13 +66,15 @@
                         <h3 class="card__title title-m"></h3>
                         <time datetime="" class="card__date caption"></time>
                     </a>
-                <!-- </template> -->
+                </template>
             </section>
         </main>
 
         <footer class="footer" id="footer-placeholder"></footer>
 
         <script src="/js/pages/dashboard/authentication.js"></script>
+        <script src="/js/pages/dashboard/articles-list.js"></script>
+        <script src="/js/pages/dashboard/editor.js"></script>
         <script src="/js/header-and-footer.js"></script>
     </body>
 </html>
