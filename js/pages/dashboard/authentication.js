@@ -10,11 +10,32 @@ const CodeInput = document.getElementById("auth-code-input");
 
 EmailForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+
     CodeForm.classList.remove("hidden");
+    sendCodeToEmail(EmailInput.value);
 });
 
 CodeForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    if (!isCodeCorrectForThisEmail(CodeInput.value, EmailInput.value)) {
+        CodeInput.classList.add("input__field_invalid");
+        return;
+    }
+
     AuthScreen.remove();
     // ...:show()
 });
+
+CodeInput.addEventListener("input", () => {
+    CodeInput.classList.remove("input__field_invalid");
+})
+
+function sendCodeToEmail(emailAdress) {
+    console.warn("Вызвана функция-заглушка.");
+}
+
+function isCodeCorrectForThisEmail(code, emailAdress) {
+    console.warn("Вызвана функция-заглушка.");
+    return true;
+}

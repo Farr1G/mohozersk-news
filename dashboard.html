@@ -26,17 +26,17 @@
 
                 <form class="auth-form" id="auth-email-form">
                     <div class="input input_form">
-                        <label for="auth-email-input" class="input__name functional-text">Электронная почта</label>
+                        <label for="auth-email-input" class="input__name input__name_required functional-text">Электронная почта</label>
                         <p class="input__description caption-text">На введённый адрес придёт письмо с кодом подтверждения.</p>
-                        <input type="email" placeholder="gleb.semaforskij@ovfod.ru" name="auth-email-input" id="auth-email-input" class="input__field input__field_l body-text">
+                        <input type="email" placeholder="gleb.semaforskij@ovfod.ru" required name="auth-email-input" id="auth-email-input" class="input__field input__field_l body-text">
                     </div>
                     <button type="submit" class="auth-send-button button button_l button_primary" id="auth-email-button">Отправить код</button>
                 </form>
 
                 <form class="auth-form hidden" id="auth-code-form"> 
                     <div class="input input_form">
-                        <label for="auth-password-input" class="input__name functional-text">Код подтверждения</label>
-                        <input type="password" placeholder="0000 0000" name="auth-password-input" id="auth-password-input" class="input__field input__field_l body-text">
+                        <label for="auth-code-input" class="input__name input__name_required functional-text">Код подтверждения</label>
+                        <input type="text" placeholder="12345678" required name="auth-code-input" id="auth-code-input" class="input__field input__field_l body-text">
                     </div>
                     <button type="submit" class="auth-send-button button button_l button_primary" id="auth-code-button">Войти</button>
                 </form>
