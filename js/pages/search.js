@@ -65,10 +65,18 @@ function getFiltersFromURL() {
 
 function showSearchResults(articles) {
     const SearchResultsSection = document.querySelector(".search-results");
+    const EmptyResultMessage = document.getElementById("empty-result");
     
     while (SearchResultsSection.lastElementChild) {
         SearchResultsSection.removeChild(SearchResultsSection.lastElementChild);
     }
+
+    if (articles.length === 0) {
+        EmptyResultMessage.classList.remove("hidden");
+        return;
+    }
+
+    EmptyResultMessage.classList.add("hidden");
 
     articles.forEach((article) => {
         renderCard(article, CARD_TYPES.S, SearchResultsSection);
