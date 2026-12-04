@@ -28,6 +28,10 @@
     border: none;
 }
 
+.search__input {
+    height: 36px;
+}
+
 #empty-result {
     padding: var(--unit-4);
     border-radius: var(--unit-1);
