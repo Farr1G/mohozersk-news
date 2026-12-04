@@ -22,7 +22,7 @@
         <header class="header" id="header-placeholder"></header>
 
         <main class="main">
-            <section class="screen hidden" id="auth-screen">
+            <section class="screen" id="auth-screen">
                 <h2 class="screen__heading heading">Вход в панель управления</h2>
 
                 <form class="auth-form" id="auth-email-form">
@@ -44,16 +44,16 @@
 
                 <a href="mailto:support@ovfod.ru" class="form__link">Проблемы? — Написать техподдержке.</a>
             </section>
-            <section class="screen" id="articles-list-screen">
-                <h1 class="screen__heading screen__heading_articles heading">Панель управления статьями</h1>
+            <section class="screen hidden" id="articles-list-screen">
+                <h1 id="articles-screen-heading" class="screen__heading screen__heading_articles heading">Панель управления статьями</h1>
 
-                <button id="add-article-button" class="highlighted button button_primary">
+                <button id="add-article-button" class="highlighted card__image button button_primary">
                     <img src="/data/images/icons/basil/outline/add.svg" id="add-article-image" class="basil-icon">
                     <p class="functional-text">Загузить статью</p>
                 </button>
 
                 <template id="article-card-dashboard-template">
-                    <a href="#" class="card card_m card_dashboard">
+                    <article class="card card_m card_dashboard">
                         <div class="card__cover">
                             <img src="" alt="" class="card__image card__image_dashboard" loading="lazy">
                             <span class="card__bubble article__tag hidden">Статья дня</span>
@@ -65,13 +65,15 @@
                         </div>
                         <h3 class="card__title title-m"></h3>
                         <time datetime="" class="card__date caption"></time>
-                    </a>
+                    </article>
                 </template>
             </section>
         </main>
 
         <footer class="footer" id="footer-placeholder"></footer>
 
+        <script src="/js/api.js"></script>
+        <script src="js/news-columns.js"></script>
         <script src="/js/pages/dashboard/authentication.js"></script>
         <script src="/js/pages/dashboard/articles-list.js"></script>
         <script src="/js/pages/dashboard/editor.js"></script>

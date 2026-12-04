@@ -39,17 +39,21 @@
     width: 100%;
 
     display: grid;
-    grid-template-columns: [start] repeat(auto-fill, minmax(400px, auto)) [end];
+    grid-template-columns: [start] repeat(auto-fill, minmax(360px, auto)) [end];
     gap: var(--unit-6);
 }
 
 .screen__heading_articles {
+    order: -999;
     grid-column: start / end;
     padding-bottom: 0;
 }
 
 #add-article-button {
     width: auto;
+    height: auto;
+
+    order: -2;
 
     padding: var(--unit-4);
     padding-top: var(--unit-3);
@@ -60,6 +64,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
 }
 
 #add-article-image {
@@ -71,8 +76,8 @@
     box-shadow: 0 0 var(--unit-3) var(--bg-brand);
 }
 
-.highlighted:hover {
-    box-shadow: 0 0 var(--unit-3) color-mix(in hsl shorter hue, var(--bg-brand) 90%, black);
+.first-by-order {
+    order: -1;
 }
 
 .card__cover {

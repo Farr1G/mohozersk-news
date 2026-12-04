@@ -20,11 +20,21 @@ async function getArticle (index) {
     }
 }
 
-async function getArticleOfTheDay() {
+async function getIdOfArticleOfTheDay() {
     try {
         const response = await fetch("/data/article-of-the-day.json");
         const parsedJSON = await response.json();
-        const articleOfTheDay = await getArticle(parsedJSON.id);
+
+        return parsedJSON.id;
+    } catch (error) {
+        console.error(error.message);
+    }
+}
+
+async function getArticleOfTheDay() {
+    try {
+        const id = await getIdOfArticleOfTheDay()
+        const articleOfTheDay = await getArticle(id);
 
         return articleOfTheDay;
     } catch (error) {

@@ -23,8 +23,11 @@ CodeForm.addEventListener("submit", async (event) => {
         return;
     }
 
+    const ArticlesListSection = document.getElementById("articles-list-screen");
+    renderArticlesListSection();
+    
     AuthScreen.remove();
-    // ...:show()
+    ArticlesListSection.classList.remove("hidden");
 });
 
 CodeInput.addEventListener("input", () => {
