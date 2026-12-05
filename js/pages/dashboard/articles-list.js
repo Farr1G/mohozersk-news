@@ -9,9 +9,9 @@ async function renderArticlesListSection () {
 
     const articles = await getArticles();
 
-    articles.forEach((article) => {
-        renderDashBoardCard(article);
-    });
+    for (let id = articles.length - 1; id >= 0; id--) {
+        renderDashBoardCard(articles[id])
+    }
 
     showArticleOfTheDay();
 }

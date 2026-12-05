@@ -81,10 +81,6 @@ async function renderLinkedArticles (linkedArticles) {
         const linkedArticle = await getArticle(linkedArticles[index]);
         renderCard(linkedArticle, CARD_TYPES.S, LinkedArticlesContainer);
     }
-
-    if (!LinkedArticlesContainer.hasChildNodes()) {
-        LinkedArticlesContainer.remove();
-    }
 }
 
 function removeArticleFromAside(id) {

@@ -78,9 +78,10 @@ function showSearchResults(articles) {
 
     EmptyResultMessage.classList.add("hidden");
 
-    articles.forEach((article) => {
+    for (let id = articles.length - 1; id >= 0; id--) {
+        const article = articles[id]
         renderCard(article, CARD_TYPES.S, SearchResultsSection);
-    });
+    }
 }
 
 function fillFormFromFilters(filters) { 

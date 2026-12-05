@@ -4,16 +4,18 @@ const CARD_TYPES = {
 
 function renderColumns (columns, hasMainColumn) {
     const Aside = document.querySelector("aside");
-    const Main = document.querySelector("main")
+    const Main = document.querySelector("main");
 
-    columns.AsideColumn.forEach((article) => {
+    for (let id = 0; id < columns.AsideColumn.length; id++) {
+        const article = columns.AsideColumn[id];
         renderCard(article, CARD_TYPES.S, Aside);
-    })
+    }
 
     if (hasMainColumn) {
-        columns.MainColumn.forEach((article) => {
+        for (let id = 0; id < columns.MainColumn.length; id++) {
+            const article = columns.MainColumn[id];
             renderCard(article, CARD_TYPES.M, Main);
-        })
+        }
     }
 }
 
