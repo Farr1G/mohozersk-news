@@ -23,6 +23,7 @@ async function showArticleOfTheDay() {
     ArticleOfTheDayCard.classList.add("first-by-order")
     ArticleOfTheDayCard.querySelector(".card__image").classList.add("highlighted");
     ArticleOfTheDayCard.querySelector(".card__bubble").classList.remove("hidden");
+    ArticleOfTheDayCard.querySelector("#star-button").querySelector("img").setAttribute("src", "/data/images/icons/basil/solid/star.svg")
 }
 
 function renderDashBoardCard(article) {
