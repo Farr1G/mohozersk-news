@@ -28,6 +28,10 @@
     color: #ffffff;
 }
 
+.header__a:hover {
+    color: color-mix(in hsl shorter hue, white 80%, var(--bg-brand));
+}
+
 .searchbar {
     display: flex;
 }
@@ -78,6 +82,10 @@
     color: var(--text-light);
 }
 
+.footer__a:hover {
+    color: color-mix(in hsl shorter hue, var(--text-light) 80%, var(--bg-dark));
+}
+
 .footer__ul {
     display: flex;
     gap: var(--unit-3);
@@ -98,6 +106,13 @@
     height: var(--unit-7);
     aspect-ratio: 1;
     color: var(--text-light);
+    transition: all var(--smooth-transition);
+}
+
+.socials__a:hover .socials__img {
+    /* Изменение цвета фильтрами. */
+    /* https://codepen.io/sosuke/pen/Pjoqqp */
+    filter: brightness(0) saturate(100%) invert(88%) sepia(3%) saturate(0%) hue-rotate(117deg) brightness(95%) contrast(83%);
 }
 
 /* MAIN & ASIDE */

@@ -63,6 +63,8 @@
 
     --accent-font: "Roboto Serif", serif;
     --main-font: "PermianSansTypeface", sans-serif;
+
+    --smooth-transition: ease 150ms;
 }
 
 body {
@@ -73,6 +75,7 @@ body {
 
 a {
     text-decoration: none;
+    transition: color var(--smooth-transition);
 }
 
 img {
@@ -173,7 +176,7 @@ img {
     font-variation-settings: "wdth" 100;
     font-size: 16px;
 
-    transition: all ease 150ms;
+    transition: all var(--smooth-transition);
 }
 
 .button_m,
