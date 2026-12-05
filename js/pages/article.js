@@ -42,6 +42,8 @@ function renderTags(tags) {
 }
 
 function renderElement(element, container) {
+    const LinkedArticlesContainer = document.querySelector(".linked-articles");
+
     switch (typeof(element)) {
         case "string":
             const ParagraphTemplate = document.getElementById("article-paragraph-template");
@@ -49,7 +51,7 @@ function renderElement(element, container) {
 
             ParagraphInstance.querySelector("p").textContent = element;
 
-            container.append(ParagraphInstance);
+            LinkedArticlesContainer.before(ParagraphInstance);
             break;
 
         case "object":
@@ -60,7 +62,7 @@ function renderElement(element, container) {
             ImageInstance.querySelector("img").setAttribute("alt", element.altText);
             ImageInstance.querySelector("p").textContent = element.altText;
 
-            container.append(ImageInstance);
+            LinkedArticlesContainer.before(ImageInstance);
             break;
     
         default:
