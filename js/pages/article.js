@@ -44,31 +44,48 @@ function renderTags(tags) {
 function renderElement(element, container) {
     const LinkedArticlesContainer = document.querySelector(".linked-articles");
 
-    switch (typeof(element)) {
-        case "string":
-            const ParagraphTemplate = document.getElementById("article-paragraph-template");
-            const ParagraphInstance = ParagraphTemplate.content.cloneNode(true);
+    if (typeof(element) === "string") {
+        const ParagraphTemplate = document.getElementById("article-paragraph-template");
+        const ParagraphInstance = ParagraphTemplate.content.cloneNode(true);
 
-            ParagraphInstance.querySelector("p").textContent = element;
+        ParagraphInstance.querySelector("p").textContent = element;
 
-            LinkedArticlesContainer.before(ParagraphInstance);
-            break;
+        LinkedArticlesContainer.before(ParagraphInstance);
 
-        case "object":
-            const ImageTemplate = document.getElementById("article-image-template");
-            const ImageInstance = ImageTemplate.content.cloneNode(true);
-
-            ImageInstance.querySelector("img").setAttribute("src", element.path);
-            ImageInstance.querySelector("img").setAttribute("alt", element.altText);
-            ImageInstance.querySelector("p").textContent = element.altText;
-
-            LinkedArticlesContainer.before(ImageInstance);
-            break;
-    
-        default:
-            console.error(`Было получено неизвестное содержимое статьи: тип "${typeof(element)}"`, element);
-            break;
+        return;
     }
+
+    if (typeof(element) === "object") {
+        switch (element.type) {
+            case "image":
+                const ImageTemplate = document.getElementById("article-image-template");
+                const ImageInstance = ImageTemplate.content.cloneNode(true);
+
+                ImageInstance.querySelector("img").setAttribute("src", element.path);
+                ImageInstance.querySelector("img").setAttribute("alt", element.altText);
+                ImageInstance.querySelector("p").textContent = element.altText;
+
+                LinkedArticlesContainer.before(ImageInstance);
+                return;
+
+            case "warning":
+                const WarningTemplate = document.getElementById("article-warning-template");
+                const WarningInstance = WarningTemplate.content.cloneNode(true);
+
+                WarningInstance.querySelector(".functional-text").textContent = element.heading;
+                WarningInstance.querySelector(".caption-text").textContent = element.description;
+                console.log(element);
+                
+                LinkedArticlesContainer.before(WarningInstance);
+                return;
+        
+            default:
+                console.error(`Было получено неизвестное содержимое статьи: тип "${typeof(element)}", "${element.type}"`, element);
+                return;
+        }
+    }
+
+    console.error(`Было получено неизвестное содержимое статьи: тип "${typeof(element)}"`, element);
 }
 
 async function renderLinkedArticles (linkedArticles) {
