@@ -40,6 +40,11 @@
     text-decoration: underline;
 }
 
+.article__subheading {
+    margin-top: var(--unit-4);
+    margin-bottom: var(--unit-3);
+}
+
 .article__p {
     margin-bottom: var(--unit-3);
 }

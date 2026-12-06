@@ -14,13 +14,14 @@
     Main.querySelector("h1").textContent = article.heading;
     renderTags(article.tags);
 
-    renderElement(article.coverImage, Main);
+    renderElement(article.coverImage);
 
     article.content.forEach((element) => {
-        renderElement(element, Main);
+        renderElement(element);
     })
 
     renderLinkedArticles(article.linkedArticles);
+
     removeArticleFromAside(id);
 })();
 
@@ -41,7 +42,7 @@ function renderTags(tags) {
     });
 }
 
-function renderElement(element, container) {
+function renderElement(element) {
     const LinkedArticlesContainer = document.querySelector(".linked-articles");
 
     if (typeof(element) === "string") {
@@ -74,11 +75,18 @@ function renderElement(element, container) {
 
                 WarningInstance.querySelector(".functional-text").textContent = element.heading;
                 WarningInstance.querySelector(".caption-text").textContent = element.description;
-                console.log(element);
                 
                 LinkedArticlesContainer.before(WarningInstance);
                 return;
-        
+
+            case "subheading":
+                const SubheadingTemplate = document.getElementById("article-subheading-template");
+                const SubheadingInstance = SubheadingTemplate.content.cloneNode(true);
+
+                SubheadingInstance.querySelector(".subheading").textContent = element.heading;
+
+                LinkedArticlesContainer.before(SubheadingInstance);
+                return;
             default:
                 console.error(`Было получено неизвестное содержимое статьи: тип "${typeof(element)}", "${element.type}"`, element);
                 return;
