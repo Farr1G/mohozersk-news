@@ -255,3 +255,16 @@ img {
     border-color: var(--semantic-red);
     box-shadow: 0 0 var(--unit-1) var(--semantic-red);
 }
+
+/* Информационные предупреждения */
+
+.warning {
+    padding: var(--unit-4);
+    border-radius: var(--unit-1);
+    background-color: var(--bg-brand-light);
+}
+
+.warning__p {
+    margin-top: var(--unit-1);
+    color: var(--text-dark);
+}

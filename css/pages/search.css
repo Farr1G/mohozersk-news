@@ -32,17 +32,6 @@
     height: 36px;
 }
 
-#empty-result {
-    padding: var(--unit-4);
-    border-radius: var(--unit-1);
-    background-color: var(--bg-brand-light);
-}
-
-.empty-result__description {
-    margin-top: var(--unit-1);
-    color: var(--text-dark);
-}
-
 .search-results {
     display: flex;
     flex-direction: column;
