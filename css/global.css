@@ -67,6 +67,10 @@
     --smooth-transition: ease 150ms;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: var(--bg-light);
     color: var(--text-dark);

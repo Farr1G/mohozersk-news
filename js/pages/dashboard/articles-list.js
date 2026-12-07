@@ -1,30 +1,42 @@
 const ArticlesListSection = document.getElementById("articles-list-screen");
 
 async function renderArticlesListSection () {
+    // Удаление карточек
     ArticlesListSection.childNodes.forEach((childNode) => {
         if (childNode.id !== "articles-screen-heading" || childNode.id !== "add-article-button") {
             childNode.remove();
         }
     })
 
+    // Добавление карточек
     const articles = await getArticles();
 
     for (let id = articles.length - 1; id >= 0; id--) {
         renderDashBoardCard(articles[id])
     }
 
-    showArticleOfTheDay();
-}
-
-async function showArticleOfTheDay() {
+    // Добавление статьи дня
     const IdOfArticleOfTheDay = await getIdOfArticleOfTheDay();
     const ArticleOfTheDayCard = document.getElementById(`article-id-${IdOfArticleOfTheDay}`);
-
-    ArticleOfTheDayCard.classList.add("first-by-order")
-    ArticleOfTheDayCard.querySelector(".card__image").classList.add("highlighted");
-    ArticleOfTheDayCard.querySelector(".card__bubble").classList.remove("hidden");
-    ArticleOfTheDayCard.querySelector("#star-button").querySelector("img").setAttribute("src", "/data/images/icons/basil/solid/star.svg")
+    showArticleOfTheDay(ArticleOfTheDayCard);
 }
+
+function showArticleOfTheDay(Card) {
+    Card.classList.add("first-by-order");
+    Card.querySelector(".card__image").classList.add("highlighted");
+    Card.querySelector(".card__bubble").classList.remove("hidden");
+    Card.querySelector(".button_star").querySelector("img").setAttribute("src", "/data/images/icons/basil/solid/star.svg")
+}
+
+function normaliseArticleOfTheDay(Card) {
+    if (Card === null) { return; }
+
+    Card.classList.remove("first-by-order");
+    Card.querySelector(".card__image").classList.remove("highlighted");
+    Card.querySelector(".card__bubble").classList.add("hidden");
+    Card.querySelector(".button_star").querySelector("img").setAttribute("src", "/data/images/icons/basil/outline/star.svg")
+}
+
 
 function renderDashBoardCard(article) {
     const ArticleCardTemplate = document.getElementById("article-card-dashboard-template");
@@ -36,8 +48,23 @@ function renderDashBoardCard(article) {
     Card.querySelector("h3").textContent = article.heading;
     Card.querySelector("time").setAttribute("datetime", article.publicationDate);
     Card.querySelector("time").textContent = formatAge(article.publicationDate);
-    // Card.querySelector("a").setAttribute("href", `/article.html?id=${article.id}`);
     Card.querySelector("article").setAttribute("id", `article-id-${article.id}`);
 
     ArticlesListSection.append(Card);
+    makeButtonsWork(document.getElementById(`article-id-${article.id}`));
+}
+
+function makeButtonsWork (Card) {
+    const StarButton = Card.querySelector(".button_star");
+    StarButton.addEventListener("click", (event) => {
+
+        if (!Card.classList.contains("first-by-order")) {
+            const ArticleOfTheDayCard = document.querySelector(".first-by-order");
+            normaliseArticleOfTheDay(ArticleOfTheDayCard);          
+            showArticleOfTheDay(Card);
+            document.getElementById("articles-screen-heading").scrollIntoView();
+        } else {
+            normaliseArticleOfTheDay(Card);
+        }
+    });
 }
