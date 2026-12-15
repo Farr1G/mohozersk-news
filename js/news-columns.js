@@ -100,19 +100,28 @@ function renderCard(article, cardType, destination) {
 
 function formatAge(publicationDate) {
     const temporalDate = Temporal.ZonedDateTime.from(`${publicationDate}+03:00[Europe/Moscow]`);
-    const age = temporalDate.since(Temporal.Now.zonedDateTimeISO(), {largestUnit: "years", smallestUnits: "minutes"});
-    
-    if (Temporal.Duration.compare(Temporal.Duration.from({minutes: 5}), age) === -1) {
+    const age = temporalDate.since(Temporal.Now.zonedDateTimeISO(), {
+        largestUnit: "years",
+        smallestUnit: "minutes"
+    });
+
+    const relativeTo = temporalDate;
+
+    if (Temporal.Duration.compare(Temporal.Duration.from({ minutes: 5 }), age, { relativeTo }) === -1) {
         return "только что";
     }
- 
+
     // Relative Time Formatter
     const RTF = new Intl.RelativeTimeFormat("ru", {numeric: "auto"});
     const UNITS = ["years", "months", "days", "hours", "minutes"];
 
     for (const unit of UNITS) {
         if (age[unit] !== 0) {
-            const roundedAge = age.round({largestUnit: unit, smallestUnit: unit});
+            const roundedAge = age.round({
+                largestUnit: unit,
+                smallestUnit: unit,
+                relativeTo
+            });
 
             return RTF.format(roundedAge[unit], unit);
         }
