@@ -56,8 +56,7 @@ function renderDashBoardCard(article) {
 
 function makeButtonsWork (Card) {
     const StarButton = Card.querySelector(".button_star");
-    StarButton.addEventListener("click", (event) => {
-
+    StarButton.addEventListener("click", () => {
         if (!Card.classList.contains("first-by-order")) {
             const ArticleOfTheDayCard = document.querySelector(".first-by-order");
             normaliseArticleOfTheDay(ArticleOfTheDayCard);          
@@ -67,4 +66,39 @@ function makeButtonsWork (Card) {
             normaliseArticleOfTheDay(Card);
         }
     });
+
+    const TrashButton = Card.querySelector(".button_trash");
+    TrashButton.addEventListener("click", () => {
+        showDeleteModal(Card);
+    });
+}
+
+function showDeleteModal(Card) {
+    const DeleteModal = document.getElementById("delete-modal");
+    const CloseButton = document.getElementById("close-modal");
+    const DeleteButton = document.getElementById("delete-modal-button");
+    const CancelButton = document.getElementById("cancel-modal-button");
+
+    let closeDeleteModal = () => DeleteModal.classList.add("hidden");
+
+    DeleteModal.classList.remove("hidden");
+
+    CloseButton.addEventListener("click", closeDeleteModal);
+    CancelButton.addEventListener("click", closeDeleteModal);
+
+    window.onclick = function (event) {
+        if (event.target === DeleteModal) {
+            closeDeleteModal();
+        }
+    }
+
+    DeleteButton.addEventListener("click", () => {      
+        deleteArticle(Card.id);
+        Card.remove();
+        closeDeleteModal();
+    })
+}
+
+function deleteArticle(id) {
+    console.warn("Вызвана функция-заглушка.");
 }
