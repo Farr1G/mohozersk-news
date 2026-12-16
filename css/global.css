@@ -75,6 +75,7 @@ body {
     background-color: var(--bg-light);
     color: var(--text-dark);
     font-variant-numeric: lining-nums;
+    accent-color: var(--bg-brand);
 }
 
 a {
@@ -241,6 +242,13 @@ textarea {
 
 /* Поля ввода */
 
+/* <div>, внутри которого название поля, описание и само поле */
+/* Не является чекбоксом */
+.input_checkbox {
+    display: flex;
+    gap: var(--unit-2);
+}
+
 .input__description{
     margin-top: var(--unit-1);
 }
@@ -258,6 +266,13 @@ textarea {
 
     color: var(--text-dark);
     background-color: var(--bg-inputs-light);
+}
+
+.input__field[type="checkbox"] {
+    width: var(--unit-4);
+    aspect-ratio: 1;
+
+    margin: 0;
 }
 
 .input__field:focus {
