@@ -19,17 +19,19 @@
         <link rel="stylesheet" href="/css/pages/dashboard.css">
     </head>
     <body class="body-text">
-        <div class="modal" id="delete-modal">
-            <img class="modal__icon" src="/data/images/icons/basil/solid/trash.svg">
-            <img src="/data/images/icons/basil/outline/close.svg">
-            <hgroup class="modal__hgroup">
-                <h2 class="modal__heading heading">Удалить статью?</h2>
-                <p class="modal__subheading functional-text">Выбранная статья будет удалена без возможности восстановления.</p>
-            </hgroup>
-            <menu class="modal__menu">
-                <button class="menu__button button button_l button_primary button_red" id="delete-modal-button">Удалить</button>
-                <button class="menu__button button button_l button_secondary" id="cancel-modal-button">Отмена</button>
-            </menu>
+        <div class="modal hidden" id="delete-modal">
+            <div class="modal__content">
+                <img class="modal__icon" src="/data/images/icons/basil/solid/trash.svg">
+                <span id="close-modal">×</span>
+                <hgroup class="modal__hgroup">
+                    <h2 class="modal__heading heading">Удалить статью?</h2>
+                    <p class="modal__subheading functional-text">Выбранная статья будет удалена без возможности восстановления.</p>
+                </hgroup>
+                <menu class="modal__menu">
+                    <button class="modal__button button button_l button_primary button_red" id="delete-modal-button">Удалить</button>
+                    <button class="modal__button button button_l button_secondary" id="cancel-modal-button">Отмена</button>
+                </menu>
+            </div>
         </div>
 
         <header class="header" id="header-placeholder"></header>
