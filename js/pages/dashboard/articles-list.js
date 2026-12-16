@@ -1,12 +1,21 @@
+const AddArticleButton = document.getElementById("add-article-button");
+
+AddArticleButton.addEventListener("click", () => {
+    // Переход в редактор статьи
+    clearArticleProperties();
+    ArticlesListSection.classList.add("hidden");
+    EditorSection.classList.remove("hidden");
+})
+
 const ArticlesListSection = document.getElementById("articles-list-screen");
 
 async function renderArticlesListSection () {
     // Удаление карточек
-    ArticlesListSection.childNodes.forEach((childNode) => {
-        if (childNode.id !== "articles-screen-heading" || childNode.id !== "add-article-button") {
-            childNode.remove();
+    for (const child of ArticlesListSection.children) {
+        if (!child.classList.contains("keep-this")) {         
+            child.remove();
         }
-    })
+    }
 
     // Добавление карточек
     const articles = await getArticles();
@@ -71,6 +80,21 @@ function makeButtonsWork (Card) {
     TrashButton.addEventListener("click", () => {
         showDeleteModal(Card);
     });
+
+    const EditButton = Card.querySelector(".button_edit");
+    EditButton.addEventListener("click", async () => {
+        // Передача идентификатора статьи
+        const id = extractNumber(Card.id);
+        const params = new URLSearchParams();
+        params.set("id", id);
+        history.pushState(null, "", window.location.pathname + "?" + params.toString());
+
+        // Переход в редактор статьи
+        clearArticleProperties();
+        await fillInArticleProperties(id);
+        ArticlesListSection.classList.add("hidden");
+        EditorSection.classList.remove("hidden");
+    });
 }
 
 function showDeleteModal(Card) {
@@ -93,10 +117,14 @@ function showDeleteModal(Card) {
     }
 
     DeleteButton.addEventListener("click", () => {      
-        deleteArticle(Card.id);
+        deleteArticle(extractNumber(Card.id));
         Card.remove();
         closeDeleteModal();
     })
+}
+
+function extractNumber(str) {
+    return Number(str.replace(/[^0-9]/g, ""));
 }
 
 function deleteArticle(id) {

@@ -1,1 +1,52 @@
 const EditorSection = document.getElementById("editor-screen");
+const EditorForm = document.getElementById("editor-form");
+
+EditorForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const data = new FormData (EditorForm);
+    const article = parseFormData(data);
+
+    if (getCurrentArticleId() >= 0) {
+        // Изменение статьи
+        await editArticle(getCurrentArticleId(), article)
+    } else {
+        // Публикация новой статьи
+        await postArticle(article);
+    }
+
+    // Удаление из URL идентификатора статьи
+    const params = new URLSearchParams();
+    history.pushState(null, "", window.location.pathname);
+
+    // Переход в экран списка статей
+    renderArticlesListSection();
+    EditorSection.classList.add("hidden");
+    ArticlesListSection.classList.remove("hidden");
+})
+
+function getCurrentArticleId() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("id");
+}
+
+async function fillInArticleProperties(id) {
+    const article = await getArticle(id);
+
+    // ДОПИСАТЬ
+}
+
+function clearArticleProperties() {
+    // ДОПИСАТЬ
+}
+
+function parseFormData (form) {
+    console.warn("Вызвана функция-заглушка.");
+}
+
+async function postArticle (article) {
+    console.warn("Вызвана функция-заглушка.");
+}
+async function editArticle (id, article) {
+    console.warn("Вызвана функция-заглушка.");
+}

@@ -60,14 +60,14 @@
                 <a href="mailto:support@ovfod.ru" class="form__link">Проблемы? — Написать техподдержке.</a>
             </section>
             <section class="screen hidden" id="articles-list-screen">
-                <h1 id="articles-screen-heading" class="screen__heading screen__heading_articles heading">Панель управления статьями</h1>
+                <h1 id="articles-screen-heading" class="screen__heading screen__heading_articles heading keep-this">Панель управления статьями</h1>
 
-                <button id="add-article-button" class="highlighted card__image button button_primary">
+                <button id="add-article-button" class="highlighted card__image button button_primary keep-this">
                     <img src="/data/images/icons/basil/outline/add.svg" id="add-article-image">
                     <p class="functional-text">Загузить статью</p>
                 </button>
 
-                <template id="article-card-dashboard-template">
+                <template id="article-card-dashboard-template" class="keep-this">
                     <article class="card card_m card_dashboard">
                         <div class="card__cover">
                             <img src="" alt="" class="card__image card__image_dashboard" loading="lazy">
@@ -86,7 +86,7 @@
             <section class="screen hidden" id="editor-screen">
                 <h2 class="screen__heading heading">Создание (изменение) статьи</h2>
 
-                <form class="screen-form">
+                <form class="screen-form" id="editor-form">
                     <!-- Заголовок -->
                     <div class="input input_form">
                         <label for="editor-heading-input" class="input__name input__name_required functional-text">Заголовок</label>
@@ -126,7 +126,8 @@
                     <!-- Обложка и альтернативный текст к ней -->
                     <div class="input input_form">
                         <label for="editor-coverImage-input" class="input__name input__name_required functional-text">Обложка</label>
-                        <input type="file" required name="editor-coverImage-input" id="editor-coverImage-input" class="input__field input__field_l body-text">
+                        <p class="input__description caption-text">Убедитесь, что изображение в хорошем качестве, правильно названо и имеет нужное соотношение сторон.</p>
+                        <input type="file" accept="image/*" required name="editor-coverImage-input" id="editor-coverImage-input" class="input__field input__field_l body-text">
                     </div>
                     <div class="input input_form">
                         <label for="editor-coverAlt-input" class="input__name input__name_required functional-text">Альтернативный текст</label>
@@ -147,9 +148,9 @@
                         <p class="input__description caption-text">Разделяйте идентификаторы запятой и пробелом, как в примере.</p>
                         <input type="text" placeholder="8, 9" name="editor-linkedArticles-input" id="editor-linkedArticles-input" class="input__field input__field_l body-text">
                     </div>
-                </form>
 
-                <button type="submit" class="button button_l button_primary" id="editor-post-button">Загрузить на сервер</button>
+                    <button type="submit" class="button button_l button_primary" id="editor-post-button">Загрузить на сервер</button>
+                </form>
             </section>
         </main>
 
@@ -168,11 +169,11 @@
             AuthScreen.classList.add("hidden");
             ArticlesListSection.classList.remove("hidden");
         </script>
-        <script>
+        <!-- <script>
             console.warn("Экран списка статей не должен скрываться.");
             
             ArticlesListSection.classList.add("hidden");
             EditorSection.classList.remove("hidden");
-        </script>
+        </script> -->
     </body>
 </html>
