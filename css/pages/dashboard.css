@@ -16,12 +16,12 @@
 }
 
 .screen__heading,
-.auth-form {
+.screen-form {
     margin-bottom: var(--unit-5);
 }
 
 .input_form {
-    margin-bottom: var(--unit-2);
+    margin-bottom: var(--unit-5);
 }
 
 .auth-send-button {
@@ -100,4 +100,17 @@
     gap: var(--unit-2);
 
     list-style: none;
+}
+
+/* EDITOR SCREEN */
+
+#editor-screen {
+    max-width: 800px;
+
+    padding-top: var(--unit-8);
+    padding-bottom: var(--unit-8);
+}
+
+#editor-content-input {
+    min-height: 320px;
 }

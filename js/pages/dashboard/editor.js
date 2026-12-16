@@ -1,0 +1,1 @@
+const EditorSection = document.getElementById("editor-screen");

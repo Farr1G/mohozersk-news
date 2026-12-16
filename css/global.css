@@ -247,6 +247,7 @@ textarea {
 .input_checkbox {
     display: flex;
     gap: var(--unit-2);
+    justify-content: center;
 }
 
 .input__description{

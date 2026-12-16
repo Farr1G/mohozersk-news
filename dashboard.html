@@ -40,7 +40,7 @@
             <section class="screen" id="auth-screen">
                 <h2 class="screen__heading heading">Вход в панель управления</h2>
 
-                <form class="auth-form" id="auth-email-form">
+                <form class="screen-form" id="auth-email-form">
                     <div class="input input_form">
                         <label for="auth-email-input" class="input__name input__name_required functional-text">Электронная почта</label>
                         <p class="input__description caption-text">На введённый адрес придёт письмо с кодом подтверждения.</p>
@@ -49,7 +49,7 @@
                     <button type="submit" class="auth-send-button button button_l button_primary" id="auth-email-button">Отправить код</button>
                 </form>
 
-                <form class="auth-form hidden" id="auth-code-form"> 
+                <form class="screen-form hidden" id="auth-code-form"> 
                     <div class="input input_form">
                         <label for="auth-code-input" class="input__name input__name_required functional-text">Код подтверждения</label>
                         <input type="text" placeholder="12345678" required name="auth-code-input" id="auth-code-input" class="input__field input__field_l body-text">
@@ -83,6 +83,74 @@
                     </article>
                 </template>
             </section>
+            <section class="screen hidden" id="editor-screen">
+                <h2 class="screen__heading heading">Создание (изменение) статьи</h2>
+
+                <form class="screen-form">
+                    <!-- Заголовок -->
+                    <div class="input input_form">
+                        <label for="editor-heading-input" class="input__name input__name_required functional-text">Заголовок</label>
+                        <textarea placeholder="Геннадий Перцов, глава администрации Мохозёрска, провёл встречу с учителями школы №2." required name="editor-heading-input" id="editor-heading-input" class="input__field input__field_l body-text"></textarea>
+                    </div>
+
+                    <!-- Тип статьи -->
+                    <div class="input input_form">
+                        <label for="editor-importance-input" class="input__name input__name_required functional-text">Тип статьи</label>
+                        <select id="theme-input" required name="editor-importance-input" id="editor-importance-input" class="input__field input__field_l body-text">
+                            <option value="m">Репортаж побольше</option>
+                            <option value="s">Короткая заметка</option>
+                        </select>
+                    </div>
+
+                    <!-- Статья дня? -->
+                    <div class="input input_checkbox input_form">
+                        <input type="checkbox" name="editor-isArticleOfTheDay-input" id="editor-isArticleOfTheDay-input" class="input__field input__field_l body-text">
+                        <label for="editor-isArticleOfTheDay-input" class="input__name functional-text">Сделать статьёй дня</label>
+                    </div>
+
+                    <!-- Теги -->
+                    <!-- Этот блок лучше было бы заменить комбобоксом, но у меня нет на это времени -->
+                    <div class="input input_form">
+                        <label for="editor-tags-input" class="input__name functional-text">Теги</label>
+                        <p class="input__description caption-text">Пишите каждый тег с заглавной буквы, разделяйте их запятой и пробелом, как в примере. Если подходящих тегов не нашлось, посоветуйтесь с коллегой.</p>
+                        <input type="text" placeholder="Образование, Власть" name="editor-tags-input" id="editor-tags-input" class="input__field input__field_l body-text">
+                    </div>
+
+                    <!-- Дата публикации -->
+                    <div class="input input_form">
+                        <label for="editor-publicationDate-input" class="input__name functional-text">Дата публикации</label>
+                        <p class="input__description caption-text">Если не указать, статья опубликуется сразу после загрузки на сервер.</p>
+                        <input type="datetime-local" name="editor-publicationDate-input" id="editor-publicationDate-input" class="input__field input__field_l body-text">
+                    </div>
+
+                    <!-- Обложка и альтернативный текст к ней -->
+                    <div class="input input_form">
+                        <label for="editor-coverImage-input" class="input__name input__name_required functional-text">Обложка</label>
+                        <input type="file" required name="editor-coverImage-input" id="editor-coverImage-input" class="input__field input__field_l body-text">
+                    </div>
+                    <div class="input input_form">
+                        <label for="editor-coverAlt-input" class="input__name input__name_required functional-text">Альтернативный текст</label>
+                        <p class="input__description caption-text">Включает краткое описание содержимого и источник, например: название сайта или имя фотографа.</p>
+                        <textarea placeholder="Вестибюль МОУ СОШ №2. Фотограф: Ефрения Семафорская." required name="editor-coverAlt-input" id="editor-coverAlt-input" class="input__field input__field_l body-text"></textarea>
+                    </div>
+
+                    <!-- Содержимое -->
+                    <div class="input input_form">
+                        <label for="editor-content-input" class="input__name input__name_required functional-text">Содержимое</label>
+                        <textarea placeholder="Очередная плановая встреча с главой администрации прошла в здании МОУ СОШ №2. Педагоги и другой персонал задали вопросы о состоянии здания и о транспортном сообщении…" required name="editor-content-input" id="editor-content-input" class="input__field input__field_l body-text"></textarea>
+                    </div>
+
+                    <!-- Связанные статьи -->
+                    <!-- Этот блок лучше было бы заменить комбобоксом, но у меня нет на это времени -->
+                    <div class="input input_form">
+                        <label for="editor-linkedArticles-input" class="input__name functional-text">Теги</label>
+                        <p class="input__description caption-text">Разделяйте идентификаторы запятой и пробелом, как в примере.</p>
+                        <input type="text" placeholder="8, 9" name="editor-linkedArticles-input" id="editor-linkedArticles-input" class="input__field input__field_l body-text">
+                    </div>
+                </form>
+
+                <button type="submit" class="button button_l button_primary" id="editor-post-button">Загрузить на сервер</button>
+            </section>
         </main>
 
         <footer class="footer" id="footer-placeholder"></footer>
@@ -97,8 +165,14 @@
             console.warn("Экран входа не должен скрываться.");
             
             renderArticlesListSection();
-            AuthScreen.remove();
+            AuthScreen.classList.add("hidden");
             ArticlesListSection.classList.remove("hidden");
+        </script>
+        <script>
+            console.warn("Экран списка статей не должен скрываться.");
+            
+            ArticlesListSection.classList.add("hidden");
+            EditorSection.classList.remove("hidden");
         </script>
     </body>
 </html>
