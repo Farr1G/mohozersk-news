@@ -87,6 +87,10 @@ img {
     object-fit: cover;
 }
 
+textarea {
+    resize: vertical;
+}
+
 .hidden {
     display: none !important;
 }
