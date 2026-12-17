@@ -119,6 +119,17 @@ async function getTags() {
     }
 }
 
+async function getTagId(tag) {
+    try {
+        const tags = await getTags();
+        
+        return tags.indexOf(tag);
+    } catch (error) {
+        console.error(error.message);
+        return;
+    }
+}
+
 async function getThemeBannerContent(theme) {
     try {
         const response = await fetch("/data/theme-banners.json");

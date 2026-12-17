@@ -26,8 +26,20 @@ function parseFormData(data) {
         "fromDate": data.get("from-date-input") ? Temporal.PlainDate.from(data.get("from-date-input")) : null,
         "untilDate": data.get("until-date-input") ? Temporal.PlainDate.from(data.get("until-date-input")) : null,
         "keywords": data.get("searchbar-input") !== "" ? data.get("searchbar-input") : null,
-        "tags": data.get("tags-input") !== "По всем тегам" ? data.get("tags-input") : null
+        "tags": getTagsFromFormData(data)
     };
+}
+
+function getTagsFromFormData(data) {
+    const tags = [];
+
+    for (const pair of data.entries()) {
+        if (pair[0].search("tags-option") !== -1) {
+            tags.push(pair[1]);
+        }
+    } 
+
+    return tags;
 }
 
 function insertFiltersIntoURL(filters) {
@@ -47,7 +59,7 @@ function insertFiltersIntoURL(filters) {
 
     if (filters.tags) {
         filters.tags.forEach(tag => {
-            params.set("tags", tag)
+            params.append("tags", tag)
         })
     }
     
@@ -90,7 +102,17 @@ function fillFormFromFilters(filters) {
     document.getElementById("from-date-input").value = filters.fromDate ? filters.fromDate.toString() : "";
     document.getElementById("until-date-input").value = filters.untilDate ? filters.untilDate.toString() : "";
     document.getElementById("searchbar-input").value = filters.keywords ? filters.keywords : "";
-    document.getElementById("tags-input").value = filters.tags ? filters.tags : "По всем темам";
+    
+    if (filters.tags) {
+        filters.tags.forEach(async (tag) => {
+            const tagId = await getTagId(tag);
+            const TagOption = document.getElementById(`tags-option-${tagId}`);
+            const CheckboxContainer = TagOption.closest(".checkbox-container");
+
+            TagOption.checked = true;
+            CheckboxContainer.classList.add("first-by-order");
+        })
+    }
 }
 
 // Вставка тем
@@ -106,7 +128,8 @@ function fillFormFromFilters(filters) {
         const Option = TagOptionTemplate.content.cloneNode(true);
 
         Option.querySelector("input").setAttribute("value", tag);
-        Option.querySelector("input").setAttribute("id", `tags-option-${i}`)
+        Option.querySelector("input").setAttribute("id", `tags-option-${i}`);
+        Option.querySelector("input").setAttribute("name", `tags-option-${i}`);
         Option.querySelector("label").textContent = tag;
         Option.querySelector("label").setAttribute("for", `tags-option-${i}`)
 
