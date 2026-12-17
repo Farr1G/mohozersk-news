@@ -43,14 +43,6 @@
     flex: 1 1 0;
     min-height: 0;
     overflow-y: auto;
-
-    display: flex;
-    flex-direction: column;
-    gap: var(--unit-1);
-}
-
-.input_checkbox {
-    justify-content: flex-start;
 }
 
 .search-results {

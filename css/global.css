@@ -242,14 +242,6 @@ textarea {
 
 /* Поля ввода */
 
-/* <div>, внутри которого название поля, описание и само поле */
-/* Не является чекбоксом */
-.input_checkbox {
-    display: flex;
-    gap: var(--unit-2);
-    justify-content: center;
-}
-
 .input__description{
     margin-top: var(--unit-1);
 }
@@ -280,6 +272,23 @@ textarea {
 
 .input__field_m[type="checkbox"] {
     width: var(--unit-3);
+}
+
+.input__field_multi-choice {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1);
+}
+
+/* <div>, внутри которого название поля, описание и само поле */
+.checkbox-container {
+    display: flex;
+    gap: var(--unit-2);
+    justify-content: center;
+}
+
+.input__field_multi-choice .checkbox-container {
+    justify-content: flex-start;
 }
 
 .input__field:focus {
