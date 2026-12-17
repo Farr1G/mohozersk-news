@@ -96,6 +96,10 @@ textarea {
     display: none !important;
 }
 
+.first-by-order {
+    order: -1;
+}
+
 /* Стили текста */
 
 .heading {
