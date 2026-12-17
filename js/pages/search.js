@@ -26,7 +26,7 @@ function parseFormData(data) {
         "fromDate": data.get("from-date-input") ? Temporal.PlainDate.from(data.get("from-date-input")) : null,
         "untilDate": data.get("until-date-input") ? Temporal.PlainDate.from(data.get("until-date-input")) : null,
         "keywords": data.get("searchbar-input") !== "" ? data.get("searchbar-input") : null,
-        "theme": data.get("theme-input") !== "По всем темам" ? data.get("theme-input") : null
+        "tags": data.get("tags-input") !== "По всем тегам" ? data.get("tags-input") : null
     };
 }
 
@@ -45,8 +45,10 @@ function insertFiltersIntoURL(filters) {
         params.set("keywords", filters.keywords)
     }
 
-    if (filters.theme) {
-        params.set("theme", filters.theme)
+    if (filters.tags) {
+        filters.tags.forEach(tag => {
+            params.set("tags", tag)
+        })
     }
     
     history.pushState(null, "", window.location.pathname + "?" + params.toString());
@@ -59,7 +61,7 @@ function getFiltersFromURL() {
         "fromDate" : params.has("from") ? Temporal.PlainDate.from(params.get("from")) : null,
         "untilDate" : params.has("until") ? Temporal.PlainDate.from(params.get("until")) : null,
         "keywords": params.has("keywords") ? params.get("keywords") : null,
-        "theme": params.has("theme") ? params.get("theme") : null
+        "tags": params.has("tags") ? params.getAll("tags") : null
     }
 }
 
@@ -88,23 +90,23 @@ function fillFormFromFilters(filters) {
     document.getElementById("from-date-input").value = filters.fromDate ? filters.fromDate.toString() : "";
     document.getElementById("until-date-input").value = filters.untilDate ? filters.untilDate.toString() : "";
     document.getElementById("searchbar-input").value = filters.keywords ? filters.keywords : "";
-    document.getElementById("theme-input").value = filters.theme ? filters.theme : "По всем темам";
+    document.getElementById("tags-input").value = filters.tags ? filters.tags : "По всем темам";
 }
 
 // Вставка тем
 (async () => {
-    const themes = await getThemes();
+    const tags = await getTags();
 
-    const ThemeInput = document.getElementById("theme-input");
-    const ThemeOptionTemplate = document.getElementById("option-template");
+    const TagInput = document.getElementById("tags-input");
+    const TagOptionTemplate = document.getElementById("option-template");
 
-    themes.forEach((theme) => {
-        const Option = ThemeOptionTemplate.content.cloneNode(true);
+    tags.forEach((tag) => {
+        const Option = TagOptionTemplate.content.cloneNode(true);
 
-        Option.querySelector("option").setAttribute("value", theme);
-        Option.querySelector("option").textContent = theme;
+        Option.querySelector("input").setAttribute("value", tag);
+        Option.querySelector("label").textContent = tag;
 
-        ThemeInput.append(Option);
+        TagInput.append(Option);
     })
 
     applyFiltersFromURL();

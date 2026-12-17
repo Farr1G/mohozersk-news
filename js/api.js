@@ -61,7 +61,7 @@ async function getArticlesByFilters(filters) {
                 return false;
             }
 
-            if (filters.theme && article.tags.indexOf(filters.theme) < 0) {
+            if (filters.tags && matchesAllTags(article, filters.tags)) {
                 return false;
             }
 
@@ -71,6 +71,10 @@ async function getArticlesByFilters(filters) {
         console.error(error.message);
         return [];
     }
+}
+
+function matchesAllTags(article, tags) {
+    return tags.every(tag => article.tags.includes(tag));
 }
 
 function checkForKeywordsIn(article, keywords) {
@@ -103,9 +107,9 @@ function checkForKeywordsIn(article, keywords) {
     return false;
 }
 
-async function getThemes() {
+async function getTags() {
     try {
-        const response = await fetch("/data/themes.json");
+        const response = await fetch("/data/tags.json");
         const parsedJSON = await response.json();      
 
         return parsedJSON;

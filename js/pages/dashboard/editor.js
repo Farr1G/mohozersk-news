@@ -19,6 +19,9 @@ EditorForm.addEventListener("submit", async (event) => {
     const params = new URLSearchParams();
     history.pushState(null, "", window.location.pathname);
 
+    // Очистка полей формы
+    EditorForm.reset();
+
     // Переход в экран списка статей
     renderArticlesListSection();
     EditorSection.classList.add("hidden");
@@ -30,14 +33,19 @@ function getCurrentArticleId() {
     return params.get("id");
 }
 
-async function fillInArticleProperties(id) {
+async function prepareEditorForEdition(id) {
     const article = await getArticle(id);
 
-    // ДОПИСАТЬ
+    EditorSection.querySelector(".screen__heading").textContent = "Изменение статьи";
+
+    if (article.importance === "l") {
+        document.getElementById("editor-isArticleOfTheDay-input").checked = true;
+        document.getElementById("editor-importance-input").value = "m"
+    }
 }
 
-function clearArticleProperties() {
-    // ДОПИСАТЬ
+function prepareEditorForCreation() {
+    EditorSection.querySelector(".screen__heading").textContent = "Создание статьи";
 }
 
 function parseFormData (form) {

@@ -270,10 +270,16 @@ textarea {
 }
 
 .input__field[type="checkbox"] {
-    width: var(--unit-4);
     aspect-ratio: 1;
-
     margin: 0;
+}
+
+.input__field_l[type="checkbox"] {
+    width: var(--unit-4);
+}
+
+.input__field_m[type="checkbox"] {
+    width: var(--unit-3);
 }
 
 .input__field:focus {

@@ -22,14 +22,18 @@
 
 .search__fieldset {
     display: grid;
-    grid-template-columns: 1fr 1fr 2fr;
-    gap: var(--unit-2);
+    grid-template-columns: 1fr 2fr;
+    gap: var(--unit-3);
 
     border: none;
 }
 
-.search__input {
-    height: 36px;
+.input_in-column {
+    margin-bottom: var(--unit-3);
+}
+
+.input_in-column:last-child() {
+    margin-bottom: 0;
 }
 
 .search-results {

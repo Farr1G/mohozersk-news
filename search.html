@@ -31,20 +31,31 @@
                     </search>
 
                     <fieldset class="search__fieldset">
-                        <div class="input">
-                            <div class="input__name functional-text">Начиная с</div>
-                            <input type="date" id="from-date-input" name="from-date-input" class="search__input input__field input__field_m body-text">
+                        <div>
+                            <div class="input input_in-column">
+                                <div class="input__name functional-text">Начиная с</div>
+                                <input type="date" id="from-date-input" name="from-date-input" class="search__input input__field input__field_m body-text">
+                            </div>
+                            <div class="input">
+                                <div class="input__name functional-text">Вплоть до</div>
+                                <input type="date" id="until-date-input" name="until-date-input" class="search__input input__field input__field_m body-text">
+                            </div>
                         </div>
                         <div class="input">
-                            <div class="input__name functional-text">Вплоть до</div>
-                            <input type="date" id="until-date-input" name="until-date-input" class="search__input input__field input__field_m body-text">
-                        </div>
-                        <div class="input">
-                            <div class="input__name functional-text">Тема</div>
-                            <select id="theme-input" name="theme-input" class="search__input input__field input__field_m body-text">
-                                <option value="По всем темам">По всем темам</option>
-                                <template id="option-template"><option></option></template>
-                            </select>
+                            <div class="input__name functional-text">Теги</div>
+
+                            <menu id="tags-input" name="tags-input" class="search__input input__field input__field_m body-text">
+                                <div class="input_checkbox">
+                                    <input type="checkbox" value="По всем тегам" class="input__field input__field_m">
+                                    <label>По всем тегам</label>
+                                </div>
+                                <template id="option-template">
+                                    <div class="input_checkbox">
+                                        <input type="checkbox" value="По всем тегам" class="input__field input__field_m">
+                                        <label>По всем тегам</label>
+                                    </div>
+                                </template>
+                            </menu>`
                         </div>
                     </fieldset>
                 </form>

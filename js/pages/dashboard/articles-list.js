@@ -2,7 +2,7 @@ const AddArticleButton = document.getElementById("add-article-button");
 
 AddArticleButton.addEventListener("click", () => {
     // Переход в редактор статьи
-    clearArticleProperties();
+    prepareEditorForCreation();
     ArticlesListSection.classList.add("hidden");
     EditorSection.classList.remove("hidden");
 })
@@ -90,8 +90,7 @@ function makeButtonsWork (Card) {
         history.pushState(null, "", window.location.pathname + "?" + params.toString());
 
         // Переход в редактор статьи
-        clearArticleProperties();
-        await fillInArticleProperties(id);
+        await prepareEditorForEdition(id);
         ArticlesListSection.classList.add("hidden");
         EditorSection.classList.remove("hidden");
     });
