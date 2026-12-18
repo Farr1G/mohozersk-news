@@ -58,3 +58,7 @@ async function postArticle (article) {
 async function editArticle (id, article) {
     console.warn("Вызвана функция-заглушка.");
 }
+
+(async () => {
+    insertTags();
+})();

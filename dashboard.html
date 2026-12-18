@@ -111,9 +111,17 @@
                     <!-- Теги -->
                     <!-- Этот блок лучше было бы заменить комбобоксом, но у меня нет на это времени -->
                     <div class="input input_form">
-                        <label for="editor-tags-input" class="input__name functional-text">Теги</label>
-                        <p class="input__description caption-text">Пишите каждый тег с заглавной буквы, разделяйте их запятой и пробелом, как в примере. Если подходящих тегов не нашлось, посоветуйтесь с коллегой.</p>
-                        <input type="text" placeholder="Образование, Власть" name="editor-tags-input" id="editor-tags-input" class="input__field input__field_l body-text">
+                        <label class="input__name functional-text">Теги</label>
+                        <p class="input__description caption-text">Если подходящих тегов не нашлось, посоветуйтесь с коллегой.</p>
+                        
+                        <menu name="tags-input" id="tags-input" class="input__field input__field_m input__field_multi-choice body-text">
+                            <template id="option-template">
+                                <div class="checkbox-container">
+                                    <input type="checkbox" value="" class="input__field input__field_m">
+                                    <label></label>
+                                </div>
+                            </template>
+                        </menu>
                     </div>
 
                     <!-- Дата публикации -->
@@ -158,6 +166,7 @@
 
         <script src="/js/api.js"></script>
         <script src="js/news-columns.js"></script>
+        <script src="/js/tags-insertion.js"></script>
         <script src="/js/pages/dashboard/authentication.js"></script>
         <script src="/js/pages/dashboard/articles-list.js"></script>
         <script src="/js/pages/dashboard/editor.js"></script>
@@ -169,11 +178,11 @@
             AuthScreen.classList.add("hidden");
             ArticlesListSection.classList.remove("hidden");
         </script>
-        <!-- <script>
+        <script>
             console.warn("Экран списка статей не должен скрываться.");
             
             ArticlesListSection.classList.add("hidden");
             EditorSection.classList.remove("hidden");
-        </script> -->
+        </script>
     </body>
 </html>
