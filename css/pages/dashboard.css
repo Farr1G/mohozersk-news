@@ -110,3 +110,8 @@
 #editor-content-input {
     min-height: 320px;
 }
+
+#tags-input {
+    max-height: 160px;
+    overflow-y: auto;
+}
