@@ -145,8 +145,30 @@
 
                     <!-- Содержимое -->
                     <div class="input input_form">
-                        <label for="editor-content-input" class="input__name input__name_required functional-text">Содержимое</label>
-                        <textarea placeholder="Очередная плановая встреча с главой администрации прошла в здании МОУ СОШ №2. Педагоги и другой персонал задали вопросы о состоянии здания и о транспортном сообщении…" required name="editor-content-input" id="editor-content-input" class="input__field input__field_l body-text"></textarea>
+                        <label for="content-editor" class="input__name input__name_required functional-text">Содержимое</label>
+                        <div name="content-editor" id="content-editor" class="editor">
+                            <menu class="editor__pallete">
+                                <button type="button" id="add-paragraph-button" class="button button_m button_primary">Абзац</button>
+                                <button type="button" id="add-subheading-button" class="button button_m button_primary">Подзаголовок</button>
+                                <button type="button" id="add-image-button" class="button button_m button_primary">Изображение</button>
+                                <button type="button" id="add-warning-button" class="button button_m button_primary">Предупреждение</button>
+                            </menu>
+                            <div class="editor__blocks">
+                                <!-- Абзац -->
+                                <div class="editor__block">
+                                    <label class="input__name caption-text">Абзац</label>
+                                    <menu class="editor__block-controls">
+                                        <button type="button" id="raise-block-button" class="button button_m button_secondary">▲</button>
+                                        <button type="button" id="lower-block-button" class="button button_m button_secondary">▼</button>
+                                        <button type="button" id="remove-block-button" class="button button_m button_secondary">✕</button>
+                                    </menu>
+                                    <textarea name="editor-paragraph-input" class="editor__paragraph input__field input__field_m body-text"></textarea>
+                                </div>
+                                <!-- Подзаголовок -->
+                                <!-- Изображение -->
+                                <!-- Предупреждение -->
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Связанные статьи -->
