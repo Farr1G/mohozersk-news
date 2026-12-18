@@ -43,6 +43,7 @@
     --text-dark: #0d0d0d;
     --text-light: #f2f2f2;
     --text-unimportant: #888;
+    --text-links: #206ec2;
 
     --bg-dark: #171717;
     --bg-light: #e8e8e8;
@@ -157,6 +158,43 @@ textarea {
     font-size: 20px;
     line-height: 120%;
     font-weight: bold;
+}
+
+/* Элементы внутри больших текстовых блоков */
+
+.intext-subheading {
+    margin-top: var(--unit-4);
+    margin-bottom: var(--unit-3);
+}
+
+.intext-paragraph {
+    margin-bottom: var(--unit-3);
+}
+
+.intext-list {
+    margin-left: var(--unit-4);
+    margin-bottom: var(--unit-3);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-2);
+
+    list-style: none;
+}
+
+.intext-link {
+    color: var(--text-links);
+    font-style: italic;
+    text-decoration: underline;
+}
+
+.intext-link::after {
+    margin-left: var(--unit-1);
+    content: "➶";
+}
+
+.intext-link:hover {
+    color: color-mix(in hsl shorter hue, var(--text-links) 70%, black);
 }
 
 /* Теги */
