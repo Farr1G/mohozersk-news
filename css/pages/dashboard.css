@@ -107,11 +107,6 @@
     padding-bottom: var(--unit-8);
 }
 
-#tags-input {
-    max-height: 160px;
-    overflow-y: auto;
-}
-
 /* ДОБАВЛЕНИЕ ИЗОБРАЖЕНИЙ */
 
 .image-input {

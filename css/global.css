@@ -307,28 +307,37 @@ textarea {
 }
 
 .input__field[type="checkbox"] {
-    aspect-ratio: 1;
     margin: 0;
+    flex-shrink: 0;
 }
 
 .input__field_l[type="checkbox"] {
     width: var(--unit-4);
+    height: var(--unit-4);
 }
 
 .input__field_m[type="checkbox"] {
     width: var(--unit-3);
+    height: var(--unit-3);
 }
 
 .input__field_multi-choice {
+    max-height: 220px;
+    overflow-y: auto;
+
     display: flex;
     flex-direction: column;
-    gap: var(--unit-1);
+    gap: var(--unit-2);
+    padding: var(--unit-3);
 }
 
-/* <div>, внутри которого название поля, описание и само поле */
 .checkbox-container {
     display: flex;
-    gap: var(--unit-2);
+    gap: var(--unit-3);
+    align-items: center;
+}
+
+.checkbox-container__l {
     justify-content: center;
 }
 
