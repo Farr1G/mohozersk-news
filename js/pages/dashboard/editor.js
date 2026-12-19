@@ -1,4 +1,7 @@
 const EditorSection = document.getElementById("editor-screen");
+
+// УПРАВЛЕНИЕ ФОРМОЙ
+
 const EditorForm = document.getElementById("editor-form");
 
 EditorForm.addEventListener("submit", async (event) => {
@@ -62,3 +65,71 @@ async function editArticle (id, article) {
 (async () => {
     insertTags();
 })();
+
+// РЕДАКТОР СОДЕРЖИМОГО
+
+const EditorContainer = document.querySelector(".editor__blocks");
+const EditorPallete = document.querySelector(".editor-pallete");
+
+const AddParagraphButton = document.getElementById("add-paragraph-button");
+const AddSubheadingButton = document.getElementById("add-subheading-button");
+const AddImageButton = document.getElementById("add-image-button");
+const AddWarningButton = document.getElementById("add-warning-button");
+
+AddParagraphButton.addEventListener("click", () => {addParagraphToContainer()});
+AddSubheadingButton.addEventListener("click", () => {addSubheadingToContainer()});
+AddImageButton.addEventListener("click", () => {addImageToContainer()});
+AddWarningButton.addEventListener("click", () => {addWarningToContainer()});
+
+
+function addParagraphToContainer(text) {
+    const ParagraphTemplate = document.getElementById("editor-paragraph-template");
+    const Paragraph = ParagraphTemplate.content.cloneNode(true);
+
+    text = text || "";
+    Paragraph.querySelector("textarea").value = text;
+
+    makeButtonsWorkIn(Paragraph.querySelector(".editor__block"));    
+    
+    EditorContainer.append(Paragraph);
+}
+
+function addSubheadingToContainer(text) {
+    const SubheadingTemplate = document.getElementById("editor-subheading-template");
+    const Subheading = SubheadingTemplate.content.cloneNode(true);
+
+    text = text || "";
+    Subheading.querySelector("input").value = text;
+
+    makeButtonsWorkIn(Subheading.querySelector(".editor__block"));    
+    
+    EditorContainer.append(Subheading);
+}
+
+function addWarningToContainer(heading, description) {
+    const WarningTemplate = document.getElementById("editor-warning-template");
+    const Warning = WarningTemplate.content.cloneNode(true);
+
+    heading = heading || "";
+    description = description || "";
+
+    // Заполнение полей
+
+    makeButtonsWorkIn(Warning.querySelector(".editor__block"));    
+    
+    EditorContainer.append(Warning);
+}
+
+function makeButtonsWorkIn(Block) {
+    Block.querySelector("#raise-block-button").addEventListener("click", () => {
+        console.log("поднять");
+    });
+
+    Block.querySelector("#lower-block-button").addEventListener("click", () => {
+        console.log("опустить");
+    });
+
+    Block.querySelector("#remove-block-button").addEventListener("click", () => {
+        Block.remove();
+    });
+}
