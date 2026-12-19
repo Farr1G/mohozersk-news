@@ -109,7 +109,6 @@
                     </div>
 
                     <!-- Теги -->
-                    <!-- Этот блок лучше было бы заменить комбобоксом, но у меня нет на это времени -->
                     <div class="input input_form">
                         <label class="input__name functional-text">Теги</label>
                         <p class="input__description caption-text">Если подходящих тегов не нашлось, посоветуйтесь с коллегой.</p>
@@ -203,11 +202,18 @@
                     </div>
 
                     <!-- Связанные статьи -->
-                    <!-- Этот блок лучше было бы заменить комбобоксом, но у меня нет на это времени -->
                     <div class="input input_form">
-                        <label for="editor-linkedArticles-input" class="input__name functional-text">Теги</label>
-                        <p class="input__description caption-text">Разделяйте идентификаторы запятой и пробелом, как в примере.</p>
-                        <input type="text" placeholder="8, 9" name="editor-linkedArticles-input" id="editor-linkedArticles-input" class="input__field input__field_l body-text">
+                        <label class="input__name functional-text">Связанные статьи</label>
+                        <p class="input__description caption-text">Явно связав статьи, вы задержите на сайте читателя и (или) позволите ему полнее понять действительность.</p>
+                        
+                        <menu name="editor-linkedArticles-input" id="editor-linkedArticles-input" class="input__field input__field_m input__field_multi-choice body-text">
+                            <template id="option-template">
+                                <div class="checkbox-container">
+                                    <input type="checkbox" value="" class="input__field input__field_m">
+                                    <label></label>
+                                </div>
+                            </template>
+                        </menu>
                     </div>
 
                     <button type="submit" class="button button_l button_primary" id="editor-post-button">Загрузить на сервер</button>

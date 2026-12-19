@@ -66,6 +66,33 @@ async function editArticle (id, article) {
     insertTags();
 })();
 
+// ОБЛОЖКА
+
+
+// СВЯЗАННЫЕ СТАТЬИ
+
+(async () => {
+    const articles = await getArticles();
+
+    const LinkedArticlesContainer = document.getElementById("editor-linkedArticles-input");
+    const OptionTemplate = document.getElementById("option-template");
+
+    for (let id = articles.length - 1; id >= 0; id--) {        
+        const article = articles[id];
+
+        const Option = OptionTemplate.content.cloneNode(true);
+
+        Option.querySelector("input").setAttribute("value", article.heading);
+        Option.querySelector("input").setAttribute("id", `article-option-${id}`);
+        Option.querySelector("input").setAttribute("name", `article-option-${id}`);
+        Option.querySelector("label").textContent = article.heading;
+        Option.querySelector("label").setAttribute("for", `article-option-${id}`)
+
+        LinkedArticlesContainer.append(Option);
+    }
+
+})();
+
 // РЕДАКТОР СОДЕРЖИМОГО
 
 const EditorContainer = document.querySelector(".editor__blocks");
