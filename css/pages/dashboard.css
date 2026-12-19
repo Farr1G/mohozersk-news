@@ -119,7 +119,7 @@
 
 .editor__pallete {
     display: flex;
-    gap: var(--unit-1);
+    gap: var(--unit-2);
     flex-wrap: wrap;
 
     padding: var(--unit-2);
