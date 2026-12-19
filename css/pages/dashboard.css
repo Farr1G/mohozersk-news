@@ -112,6 +112,69 @@
     overflow-y: auto;
 }
 
+/* ДОБАВЛЕНИЕ ИЗОБРАЖЕНИЙ */
+
+.image-input {
+    margin-top: var(--unit-3);
+
+    display: flex;
+    gap: var(--unit-3);
+}
+
+.image-input__input-container {
+    width: fit-content;
+    max-width: 200px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+}
+
+#image-input-status {
+    margin-top: var(--unit-2);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+}
+
+.image-input__preview {
+    position: relative;
+    margin: 0;
+    background-color: var(--bg-inputs-dark);
+}
+
+.image-input__preview {
+    border-style: dashed;
+}
+
+.image-input__placeholder {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1);
+    align-items: center;
+    justify-content: center;
+}
+
+.icon_large {
+    width: 100%;
+    max-width: var(--unit-7);
+}
+
+#reset-image-button {
+    position: absolute;
+    top: var(--unit-3);
+    right: var(--unit-3);
+
+    padding: var(--unit-1);
+    height: var(--unit-5);
+    aspect-ratio: 1;
+}
+
 /* РЕДАКТОР КОНТЕНТА */
 .editor {
     margin-top: var(--unit-3);
@@ -143,7 +206,7 @@
     border-top: none;
     border-radius: 0 0 var(--unit-1) var(--unit-1);
 
-    background-color: color-mix(in hsl shorter hue, var(--bg-light), var(--bg-inputs-light));
+    background-color: var(--bg-inputs-dark);
 }
 
 
