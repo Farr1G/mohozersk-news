@@ -155,15 +155,17 @@
                             </menu>
                             <div class="editor__blocks">
                                 <!-- Абзац -->
-                                <div class="editor__block">
-                                    <label class="input__name caption-text">Абзац</label>
-                                    <menu class="editor__block-controls">
-                                        <button type="button" id="raise-block-button" class="button button_m button_secondary">▲</button>
-                                        <button type="button" id="lower-block-button" class="button button_m button_secondary">▼</button>
-                                        <button type="button" id="remove-block-button" class="button button_m button_secondary">✕</button>
-                                    </menu>
-                                    <textarea name="editor-paragraph-input" class="editor__paragraph input__field input__field_m body-text"></textarea>
-                                </div>
+                                <template id="editor-paragraph-template">
+                                    <div class="editor__block">
+                                        <menu class="editor__block-controls">
+                                            <label class="editor_block-name input__name caption-text">Абзац</label>
+                                            <button type="button" id="raise-block-button" class="button button_m button_secondary">▲</button>
+                                            <button type="button" id="lower-block-button" class="button button_m button_secondary">▼</button>
+                                            <button type="button" id="remove-block-button" class="button button_m button_secondary">✕</button>
+                                        </menu>
+                                        <textarea name="editor-paragraph-input" class="editor__paragraph editor__input input__field input__field_m body-text"></textarea>
+                                    </div>
+                                </template>
                                 <!-- Подзаголовок -->
                                 <!-- Изображение -->
                                 <!-- Предупреждение -->

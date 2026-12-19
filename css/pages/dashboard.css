@@ -125,7 +125,6 @@
     padding: var(--unit-2);
 
     border: 2px solid var(--border-modifier);
-    border-bottom: none;
     border-radius: var(--unit-1) var(--unit-1) 0 0;
 
     background-color: var(--bg-brand-light);
@@ -133,8 +132,6 @@
 
 .editor__blocks {
     min-height: 320px;
-    max-height: 600px;
-    overflow-y: auto;
 
     display: flex;
     flex-direction: column;
@@ -143,7 +140,24 @@
     padding: var(--unit-4);
 
     border: 2px solid var(--border-modifier);
+    border-top: none;
     border-radius: 0 0 var(--unit-1) var(--unit-1);
 
-    background-color: var(--bg-light);
+    background-color: color-mix(in hsl shorter hue, var(--bg-light), var(--bg-inputs-light));
+}
+
+
+.editor__block-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--unit-1);
+}
+
+
+.editor_block-name {
+    flex: 1;
+}
+
+.editor__input {
+    margin-top: var(--unit-1);
 }
