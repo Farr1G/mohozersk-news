@@ -49,6 +49,7 @@
     --bg-light: #e8e8e8;
     --bg-brand: #2DB9A4;
     --bg-brand-light: #B0E2DB;
+    --bg-inputs-dark: color-mix(in hsl shorter hue, var(--bg-light), var(--bg-inputs-light));
     --bg-inputs-light: #ffffff;
 
     --semantic-red: #EE3B3B;
@@ -226,7 +227,9 @@ textarea {
     font-family: var(--accent-font);
     font-variation-settings: "wdth" 100;
     font-size: 16px;
-
+    
+    white-space: nowrap;
+    cursor: pointer;
     transition: all var(--smooth-transition);
 }
 
