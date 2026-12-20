@@ -69,10 +69,11 @@ async function editArticle (id, article) {
 // ОБЛОЖКА
 // https://dev.to/michaelburrows/preview-selected-image-in-a-input-type-file-using-javascript-k5j
 
-function MakeImageInputWork(ImageInput) {
+function makeImageInputWork(ImageInput) {
     const ImagePreview = ImageInput.querySelector("#image-preview-image");
     const FileInput = ImageInput.querySelector("#load-image-button");
     const ResetButton = ImageInput.querySelector("#reset-image-button");
+    const FakeButton = ImageInput.querySelector("#fake-load-button");
 
     // Смена состояния между пустым (false) и заполненным изображением (true)
     function setImageInputState(hasImage) {
@@ -81,7 +82,7 @@ function MakeImageInputWork(ImageInput) {
         ImageInput.querySelector(".image-input__preview").classList.toggle("image-input__preview_empty", !hasImage);
         ResetButton.classList.toggle("hidden", !hasImage);
 
-        ImageInput.querySelector("#fake-load-button").textContent = hasImage ? "Заменить файл" : "Выбрать файл";
+        FakeButton.textContent = hasImage ? "Заменить файл" : "Выбрать файл";
         ImageInput.querySelector("#image-input-status").textContent = hasImage ? "Файл загружен" : "Файл не выбран";
     };
 
@@ -113,10 +114,14 @@ function MakeImageInputWork(ImageInput) {
     ImageInput.querySelector(".image-input__preview").addEventListener("click", () => {
         FileInput.click()
     });
+
+    FakeButton.addEventListener("click", () => {
+        FileInput.click()
+    });
 }
 
 CoverImageInput = document.getElementById("cover-image-input");
-MakeImageInputWork(CoverImageInput);
+makeImageInputWork(CoverImageInput);
 
 // СВЯЗАННЫЕ СТАТЬИ
 
@@ -180,6 +185,21 @@ function addSubheadingToContainer(text) {
     makeButtonsWorkIn(Subheading.querySelector(".editor__block"));    
     
     EditorContainer.append(Subheading);
+}
+
+function addImageToContainer(image, altText) {
+    const ImageTemplate = document.getElementById("editor-image-template");
+    const Image = ImageTemplate.content.cloneNode(true);
+
+    image = image || ""; // ???
+    altText = altText || "";
+
+    // Заполнение полей
+
+    makeButtonsWorkIn(Image.querySelector(".editor__block"));    
+    makeImageInputWork(Image.querySelector(".image-input"))
+    
+    EditorContainer.append(Image);
 }
 
 function addWarningToContainer(heading, description) {
