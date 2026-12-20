@@ -67,7 +67,56 @@ async function editArticle (id, article) {
 })();
 
 // ОБЛОЖКА
+// https://dev.to/michaelburrows/preview-selected-image-in-a-input-type-file-using-javascript-k5j
 
+function MakeImageInputWork(ImageInput) {
+    const ImagePreview = ImageInput.querySelector("#image-preview-image");
+    const FileInput = ImageInput.querySelector("#load-image-button");
+    const ResetButton = ImageInput.querySelector("#reset-image-button");
+
+    // Смена состояния между пустым (false) и заполненным изображением (true)
+    function setImageInputState(hasImage) {
+        ImageInput.querySelector(".image-input__placeholder").classList.toggle("hidden", hasImage);
+        ImageInput.querySelector(".image-input__img").classList.toggle("hidden", !hasImage);
+        ImageInput.querySelector(".image-input__preview").classList.toggle("image-input__preview_empty", !hasImage);
+        ResetButton.classList.toggle("hidden", !hasImage);
+
+        ImageInput.querySelector("#fake-load-button").textContent = hasImage ? "Заменить файл" : "Выбрать файл";
+        ImageInput.querySelector("#image-input-status").textContent = hasImage ? "Файл загружен" : "Файл не выбран";
+    };
+
+    // Поведение псведо-кнопки загрузки
+    FileInput.addEventListener("change", () => {
+        const files = FileInput.files[0]; 
+
+        if (!files) return;
+
+        const fileReader = new FileReader();
+        fileReader.readAsDataURL(files);
+        fileReader.addEventListener("load", function () {
+            ImagePreview.setAttribute("src", this.result);
+            setImageInputState(true);     
+            ImageInput.querySelector("#image-input-status").textContent = files.name; 
+        });
+    });
+    
+    // Кнопка сброса
+    ResetButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        
+        FileInput.value = "";
+        ImagePreview.setAttribute("src", "");
+        setImageInputState(false);
+    });
+
+    // Нажатие на превью позволяет загрузить изображение
+    ImageInput.querySelector(".image-input__preview").addEventListener("click", () => {
+        FileInput.click()
+    });
+}
+
+CoverImageInput = document.getElementById("cover-image-input");
+MakeImageInputWork(CoverImageInput);
 
 // СВЯЗАННЫЕ СТАТЬИ
 
