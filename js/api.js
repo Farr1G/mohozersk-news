@@ -84,27 +84,25 @@ function checkForKeywordsIn(article, keywords) {
         return typeof(text) === "string" && text.toLowerCase().includes(needle);
     }
 
-    if (contains(article.heading)) {
-        return true
-    };
+    if (contains(article.heading)) return true;
+    if (contains(article.coverImage.altText)) return true;
 
-    if (contains(article.coverImage.altText)) {
-        return true
-    };
-
-    if (Array.isArray(article.content)) {
-        return article.content.some((element) => {
-            if (typeof(element) === "string") {
-                return contains(element)
-            } else if (element && typeof(element) === "object") {
-                return contains(element.altText)
-            } else {
-                return false
+    return article.content.some((element) => {
+        if (typeof(element) === "string") return contains(element); 
+        
+        if (typeof(element) === "object") {
+            switch (element.type) {
+                case "image":
+                    return contains(element.altText);
+                case "subheading":
+                    return contains(element.heading);
+                case "warning":
+                    return contains(element.heading) || contains(element.description);
             }
-        });
-    }
+        }
 
-    return false;
+        return false;
+    });
 }
 
 async function getTags() {
