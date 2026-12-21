@@ -26,7 +26,7 @@
                 <h1 class="heading">Поиск по сайту</h1>
                 <form id="search-form">
                     <search class="searchbar searchbar_main">
-                        <input type="search" id="searchbar-input" name="searchbar-input" placeholder="Найти статью..." class="searchbar__input input__field input__field_l body-text">
+                        <input type="search" id="searchbar-input" name="searchbar-input" placeholder="Найти статью..." class="searchbar__input input__field input__field_l body-text" onkeydown="if (event.keyCode = 13) document.querySelector('.searchbar__button').click()">
                         <button type="submit" class="searchbar__button button button_l button_primary body-text">Поиск</button>
                     </search>
 
