@@ -32,7 +32,8 @@
     color: color-mix(in hsl shorter hue, white 80%, var(--bg-brand));
 }
 
-.searchbar {
+.searchbar,
+.searchbar__form {
     display: flex;
 }
 
