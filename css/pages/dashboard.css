@@ -124,11 +124,11 @@
     flex-direction: column;
     justify-content: end;
     align-items: center;
+    gap: var(--unit-2);
 }
 
 #image-input-status {
     width: 100%;
-    margin-top: var(--unit-2);
 
     overflow-wrap: break-word;
     text-overflow: ellipsis;
@@ -167,11 +167,36 @@
     right: var(--unit-2);
 
     padding: var(--unit-1);
-    height: var(--unit-5);}
+    height: var(--unit-5);
+}
 
 .image-input__img {
     height: 100%;
     border-radius: var(--unit-1);
+}
+
+/* ВЕРСИЯ ДЛЯ РЕДАКТОРА КОНТЕНТА */
+
+.editor__image-inputs {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--unit-3);
+}
+
+.image-input_editor {
+    flex-direction: column;
+    margin-top: var(--unit-2);
+}
+
+.image-input_editor .image-input__input-container {
+    width: 100%;
+
+    flex-direction: row;
+    gap: var(--unit-3);
+}
+
+.image-input_editor #image-input-status {
+    text-align: left;
 }
 
 /* РЕДАКТОР КОНТЕНТА */
@@ -213,11 +238,14 @@
     display: flex;
     align-items: center;
     gap: var(--unit-1);
+
+    margin-bottom: var(--unit-1);
 }
 
 
 .editor_block-name {
     flex: 1;
+    margin-top: auto;
 }
 
 .editor__input {
