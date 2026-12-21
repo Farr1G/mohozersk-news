@@ -44,6 +44,31 @@
     margin-bottom: var(--unit-4);
 }
 
+/* SHARE */
+
+.socials_share {
+    gap: 0;
+    margin-top: var(--unit-5);
+	padding: var(--unit-2) var(--unit-3);
+	border-radius: var(--unit-2);
+
+    background-color: var(--bg-dark);
+}
+
+.socials__heading {
+    width: 100%;
+    height: fit-content;
+
+    margin-left: var(--unit-2);
+    
+    color: #ffffff;
+}
+
+.socials__a_share,
+.socials__img_share {
+    height: var(--unit-6);
+}
+
 /* RECOMENDATIONS */
 
 .linked-articles {

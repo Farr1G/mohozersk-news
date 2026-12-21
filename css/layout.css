@@ -97,6 +97,7 @@
     gap: var(--unit-2);
     flex-direction: row;
     justify-content: end;
+    align-items: center;
 
     grid-row: span 2;
 }
