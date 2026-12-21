@@ -233,6 +233,14 @@ textarea {
     transition: all var(--smooth-transition);
 }
 
+.button_square {
+    aspect-ratio: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .button_m,
 .input__field_m {
     padding: var(--unit-1) var(--unit-2);
