@@ -198,6 +198,25 @@ textarea {
     color: color-mix(in hsl shorter hue, var(--text-links) 70%, black);
 }
 
+.intext-link_file {
+    display: block;
+    max-width: 600px;
+
+    padding: var(--unit-3) var(--unit-4);
+    border-radius: var(--unit-1);
+
+    background-color: var(--bg-inputs-light);
+}
+
+.intext-link_file:hover {
+    background-color: var(--bg-inputs-dark);
+}
+
+.intext-list_file {
+    margin-left: 0;
+    gap: var(--unit-3);
+}
+
 /* Теги */
 
 .article__tags {
