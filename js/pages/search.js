@@ -9,13 +9,13 @@ SearchForm.addEventListener("submit", async (event) => {
     const filters = parseFormData(data);
     const articles = await getArticlesByFilters(filters);
     
-    insertFiltersIntoURL(filters)
+    insertFiltersIntoURL(filters);
     showSearchResults(articles);
 });
 
 async function applyFiltersFromURL() {
     const filters = getFiltersFromURL();
-    fillFormFromFilters(filters);
+    fillFormFromFilters(filters);  
 
     articles = await getArticlesByFilters(filters);
     showSearchResults(articles)
@@ -39,7 +39,7 @@ function getTagsFromFormData(data) {
         }
     } 
 
-    return tags;
+    return tags.length >= 1 ? tags : null;
 }
 
 function insertFiltersIntoURL(filters) {

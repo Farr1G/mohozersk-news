@@ -61,7 +61,7 @@ async function getArticlesByFilters(filters) {
                 return false;
             }
 
-            if (filters.tags && matchesAllTags(article, filters.tags)) {
+            if (filters.tags && !matchesAllTags(article, filters.tags)) {
                 return false;
             }
 
