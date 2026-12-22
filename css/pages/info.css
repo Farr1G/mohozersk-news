@@ -19,6 +19,12 @@
 
 /* ASIDE */
 
+.aside {
+    height: fit-content;
+    min-height: none;
+    overflow-y: visible;
+}
+
 .aside__ul {
     display: flex;
     flex-direction: column;
