@@ -1,6 +1,6 @@
 async function getArticles () {
     try {
-        const response = await fetch("/data/articles.json");
+        const response = await fetch("/json/articles.json");
         const articles = await response.json();
         
         return articles;
@@ -22,7 +22,7 @@ async function getArticle (index) {
 
 async function getIdOfArticleOfTheDay() {
     try {
-        const response = await fetch("/data/article-of-the-day.json");
+        const response = await fetch("/json/article-of-the-day.json");
         const parsedJSON = await response.json();
 
         return parsedJSON.id;
@@ -107,7 +107,7 @@ function checkForKeywordsIn(article, keywords) {
 
 async function getTags() {
     try {
-        const response = await fetch("/data/tags.json");
+        const response = await fetch("/json/tags.json");
         const parsedJSON = await response.json();      
 
         return parsedJSON;
@@ -130,7 +130,7 @@ async function getTagId(tag) {
 
 async function getThemeBannerContent(theme) {
     try {
-        const response = await fetch("/data/theme-banners.json");
+        const response = await fetch("/json/theme-banners.json");
         const parsedJSON = await response.json();
         const themeBannerContent = parsedJSON[theme];
 

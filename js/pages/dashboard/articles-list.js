@@ -34,7 +34,7 @@ function showArticleOfTheDay(Card) {
     Card.classList.add("first-by-order");
     Card.querySelector(".card__image").classList.add("highlighted");
     Card.querySelector(".card__bubble").classList.remove("hidden");
-    Card.querySelector(".button_star").querySelector("img").setAttribute("src", "/data/images/icons/basil/solid/star.svg")
+    Card.querySelector(".button_star").querySelector("img").setAttribute("src", "/images/icons/basil/solid/star.svg")
 }
 
 function normaliseArticleOfTheDay(Card) {
@@ -43,7 +43,7 @@ function normaliseArticleOfTheDay(Card) {
     Card.classList.remove("first-by-order");
     Card.querySelector(".card__image").classList.remove("highlighted");
     Card.querySelector(".card__bubble").classList.add("hidden");
-    Card.querySelector(".button_star").querySelector("img").setAttribute("src", "/data/images/icons/basil/outline/star.svg")
+    Card.querySelector(".button_star").querySelector("img").setAttribute("src", "/images/icons/basil/outline/star.svg")
 }
 
 
