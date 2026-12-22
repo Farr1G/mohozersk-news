@@ -10,12 +10,10 @@ AddArticleButton.addEventListener("click", () => {
 const ArticlesListSection = document.getElementById("articles-list-screen");
 
 async function renderArticlesListSection () {
-    // Удаление карточек
-    for (const child of ArticlesListSection.children) {
-        if (!child.classList.contains("keep-this")) {         
-            child.remove();
-        }
-    }
+    // Удаление карточек   
+    ArticlesListSection.querySelectorAll(":scope > .dont-keep-this").forEach((child) => {
+        child.remove();
+    });
 
     // Добавление карточек
     const articles = await getArticles();
