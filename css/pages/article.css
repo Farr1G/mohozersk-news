@@ -33,6 +33,7 @@
 
 .article__image {
     margin-bottom: var(--unit-2);
+    border-radius: var(--unit-2);
 }
 
 .article__image-link {

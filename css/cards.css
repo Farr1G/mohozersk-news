@@ -25,6 +25,7 @@
     width: 100%;
     aspect-ratio: 1 / 0.6;
     border-radius: var(--unit-2);
+    background-position: center center;
 }
 
 .card__title {
@@ -34,6 +35,11 @@
 .card__title,
 .card__date {
     color: var(--text-dark);
+}
+
+.card__title_l,
+.card__date_l {
+    color: #ffffff;
 }
 
 .card__image {
