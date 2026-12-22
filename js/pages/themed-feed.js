@@ -1,20 +1,20 @@
 (async () => {
     const filters = {};
-    filters.theme = getThemeFromURL();
+    filters.tags = [getThemeFromURL()];
     const articles = await getArticlesByFilters(filters);
     renderThemedArticles(articles);
 
-    renderThemeBanner(filters.theme);
+    renderThemeBanner(filters.tags);
 })();
 
 function getThemeFromURL () {
     const params = new URLSearchParams(window.location.search);
     
-    if (!params.has("theme")) {
+    if (!params.has("tags")) {
         window.location.assign("/index.html");
     }
 
-    return params.get("theme");
+    return params.get("tags");
 }
 
 function renderThemedArticles(articles) {
