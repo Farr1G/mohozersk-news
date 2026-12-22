@@ -203,7 +203,7 @@ textarea {
     max-width: 600px;
 
     padding: var(--unit-3) var(--unit-4);
-    border-radius: var(--unit-1);
+    border-radius: var(--unit-2);
 
     background-color: var(--bg-inputs-light);
 }
@@ -228,7 +228,7 @@ textarea {
 .article__tag {
     padding: var(--unit-1) var(--unit-2);
     border: none;
-    border-radius: var(--unit-1);
+    border-radius: var(--unit-2);
 
     background-color: var(--bg-brand-light);
     color: var(--text-dark);
@@ -392,8 +392,8 @@ textarea {
 
 .warning {
     padding: var(--unit-4);
-    border-radius: var(--unit-1);
-    background-color: var(--bg-brand-light);
+    border-radius: var(--unit-2);
+    background-color: var(--bg-inputs-light);
 }
 
 .warning__p {
