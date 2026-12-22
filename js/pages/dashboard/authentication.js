@@ -23,6 +23,14 @@ CodeForm.addEventListener("submit", async (event) => {
         return;
     }
 
+    const UltimateExitButtonTemplate = document.getElementById("ultimate-exit-button-template");
+    const UltimateExitButton = UltimateExitButtonTemplate.content.cloneNode(true);
+    const Header = document.querySelector("header");
+
+    Header.querySelector("search").remove();
+    Header.append(UltimateExitButton);
+
+
     const ArticlesListSection = document.getElementById("articles-list-screen");
     renderArticlesListSection();
     
