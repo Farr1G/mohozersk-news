@@ -1,6 +1,8 @@
 /* MAIN */
 
 .main {
+    max-width: 800px;
+
     display: flex;
     flex-direction: column;
 }
