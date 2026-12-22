@@ -1,5 +1,10 @@
 const EditorSection = document.getElementById("editor-screen");
 
+// ВЫХОД ИЗ РЕДАКТОРА
+
+const ExitButton = document.getElementById("editor-exit-button");
+ExitButton.addEventListener("click", exitEditor);
+
 // УПРАВЛЕНИЕ ФОРМОЙ
 
 const EditorForm = document.getElementById("editor-form");
@@ -18,8 +23,11 @@ EditorForm.addEventListener("submit", async (event) => {
         await postArticle(article);
     }
 
+    exitEditor();
+})
+
+function exitEditor() {
     // Удаление из URL идентификатора статьи
-    const params = new URLSearchParams();
     history.pushState(null, "", window.location.pathname);
 
     // Очистка полей формы
@@ -29,7 +37,7 @@ EditorForm.addEventListener("submit", async (event) => {
     renderArticlesListSection();
     EditorSection.classList.add("hidden");
     ArticlesListSection.classList.remove("hidden");
-})
+}
 
 function getCurrentArticleId() {
     const params = new URLSearchParams(window.location.search);

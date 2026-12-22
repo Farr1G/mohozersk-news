@@ -107,6 +107,12 @@
     padding-bottom: var(--unit-8);
 }
 
+.buttons-container {
+    display: flex;
+    gap: var(--unit-4);
+    flex-wrap: wrap;
+}
+
 /* ДОБАВЛЕНИЕ ИЗОБРАЖЕНИЙ */
 
 .image-input {
