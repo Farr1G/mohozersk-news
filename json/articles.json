@@ -9,7 +9,7 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
+            "path": "/images/articles/0-0.webp",
             "altText": "Фотография Соединительного переулка. Автор: Ефрения Семафорская."
         },
         
@@ -20,7 +20,7 @@
             "«Соединительный переулок» впервые появился в плане города 2003 года, максимально функциональное и прямолинейное.",
             {
                 "type": "image",
-                "path": "/images/card-cover-placeholder.png",
+                "path": "/images/articles/0-1.webp",
                 "altText": "План Мохозёрска от 14.03.2003, где видно обозначение «Соединительный переулок». Источник: Администрации города Мохозёрск."
             },
             "Помимо этих названий, как говорит местный житель Наталий, «переулок называют Продольным переулком, Щелью или по-просту говорят: „Пройди между складами, — там — заборами“»."
@@ -37,8 +37,8 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
-            "altText": "Центральная площадь после погрома. Фотограф: Жмия Чашува.."
+            "path": "/images/articles/1-0.webp",
+            "altText": "Центральная площадь после погрома. Фотограф: Жмия Чашува."
         },
         
         "content": [
@@ -63,7 +63,7 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
+            "path": "/images/articles/2-0.webp",
             "altText": "Фёдор Скрепнявцев, один из организаторов встречи, выступает с лекцией о противоречиях между участниками экономики. Источник: сообщество во ВКонтакте «Предприниматель-35»."
         },
         
@@ -86,7 +86,7 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
+            "path": "/images/articles/3-0.webp",
             "altText": "Вестибюль МОУ СОШ №2. Фотограф: Ефрения Семафорская."
         },
         
@@ -114,8 +114,8 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
-            "altText": "Фотография Соединительного переулка. Автор: Ефрения Семафорская."
+            "path": "/images/articles/1-0.webp",
+            "altText": "Центральная площадь после погрома. Фотограф: Жмия Чашува."
         },
         
         "content": [
@@ -142,7 +142,7 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
+            "path": "/images/articles/5-0.webp",
             "altText": "Фотография КЦ, при котором действует МУДН. Источник: официальный сайт МУДН."
         },
         
@@ -162,7 +162,7 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
+            "path": "/images/articles/6-0.webp",
             "altText": "Две шины крупным планом на белом фоне: одна с летней резиной, другая с зимней. Источник: сайт «Герменевтики»."
         },
         
@@ -182,7 +182,7 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
+            "path": "/images/articles/7-0.webp",
             "altText": "Фото пожара, случившегося этим летом в Верховажском районе. Источнки: Telegram-канал «Верховажное. Новости Верховажья»."
         },
         
@@ -205,7 +205,7 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
+            "path": "/images/articles/placeholder.png",
             "altText": "Публикация в Telegram-канале «Геннадий Перцов»."
         },
         
@@ -224,7 +224,7 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
+            "path": "/images/articles/9-0.webp",
             "altText": "Автобус №1 подъезжает к остановке «Переулок Рябин». Фотограф: Жмия Чашува"
         },
         
@@ -252,7 +252,7 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
+            "path": "/images/articles/10-0.webp",
             "altText": "Евгений Стержень за работой. Источник: личный архив семьи Стержень."
         },
         
@@ -281,7 +281,7 @@
 
         "coverImage": {
             "type": "image",
-            "path": "/images/card-cover-placeholder.png",
+            "path": "/images/articles/11-0.webp",
             "altText": "Глеб Семафорский интервьюирует Марию Разотину, главного инженера «МохОтопления». Фотограф: Ефрения Семафорская"
         },
         
