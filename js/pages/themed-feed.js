@@ -37,5 +37,5 @@ async function renderThemeBanner(theme) {
     ThemeBanner.querySelector("h1").textContent = theme;
     ThemeBanner.querySelector("p").textContent = themeBannerContent.description;
     // ThemeBanner.style.backgroundImage = `url(${themeBannerContent.imagePath})`;
-    ThemeBanner.style.backgroundImage = `url("/images/card-cover-placeholder.png")`;
+    ThemeBanner.style.backgroundImage = `url("/images/articles/placeholder.png")`;
 }
