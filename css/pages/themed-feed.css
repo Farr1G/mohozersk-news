@@ -35,6 +35,6 @@
 
 #theme-banner-button {
     position: absolute;
-    bottom: var(--unit-3);
-    left: var(--unit-3);
+    bottom: var(--unit-4);
+    left: var(--unit-4);
 }
