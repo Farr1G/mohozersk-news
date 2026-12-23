@@ -144,9 +144,9 @@ makeImageInputWork(CoverImageInput);
 
         const Option = OptionTemplate.content.cloneNode(true);
 
-        Option.querySelector("input").setAttribute("value", article.heading);
-        Option.querySelector("input").setAttribute("id", `article-option-${id}`);
-        Option.querySelector("input").setAttribute("name", `article-option-${id}`);
+        Option.querySelector(".input__field").setAttribute("value", article.heading);
+        Option.querySelector(".input__field").setAttribute("id", `article-option-${id}`);
+        Option.querySelector(".input__field").setAttribute("name", `article-option-${id}`);
         Option.querySelector("label").textContent = article.heading;
         Option.querySelector("label").setAttribute("for", `article-option-${id}`)
 
@@ -176,7 +176,7 @@ function addParagraphToContainer(text) {
     const Paragraph = ParagraphTemplate.content.cloneNode(true);
 
     text = text || "";
-    Paragraph.querySelector("textarea").value = text;
+    Paragraph.querySelector(".input__field").value = text;
 
     makeButtonsWorkIn(Paragraph.querySelector(".editor__block"));    
     
@@ -188,7 +188,7 @@ function addSubheadingToContainer(text) {
     const Subheading = SubheadingTemplate.content.cloneNode(true);
 
     text = text || "";
-    Subheading.querySelector("input").value = text;
+    Subheading.querySelector(".input__field").value = text;
 
     makeButtonsWorkIn(Subheading.querySelector(".editor__block"));    
     
