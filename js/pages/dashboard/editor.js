@@ -226,11 +226,13 @@ function addWarningToContainer(heading, description) {
 
 function makeButtonsWorkIn(Block) {
     Block.querySelector("#raise-block-button").addEventListener("click", () => {
-        console.log("поднять");
+        const PreviousBlock = Block.previousElementSibling;
+        EditorContainer.insertBefore(Block, PreviousBlock);
     });
 
     Block.querySelector("#lower-block-button").addEventListener("click", () => {
-        console.log("опустить");
+        const NextBlock = Block.nextElementSibling;
+        EditorContainer.insertBefore(NextBlock, Block);
     });
 
     Block.querySelector("#remove-block-button").addEventListener("click", () => {
