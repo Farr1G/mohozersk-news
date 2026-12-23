@@ -102,6 +102,11 @@ textarea {
     order: -1;
 }
 
+.highlighted {
+    border: 2px solid var(--bg-brand);
+    box-shadow: 0 0 var(--unit-3) var(--bg-brand);
+}
+
 /* Стили текста */
 
 .heading {

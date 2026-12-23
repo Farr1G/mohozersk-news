@@ -2,24 +2,24 @@
     "Власть": 
     {
         "description": "Главные решения администрации и городской думы, планы благоустройства и бюджета.",
-        "imagePath": "/images/theme-banners/government.webp"
+        "imagePath": "/images/theme-banners/wlast.webp"
     },
 
     "Город": 
     {
         "description": "Важные изменения в жизни Мохозёрска и материалы об истории его появления, становления и житья-бытья.",
-        "imagePath": "/images/theme-banners/city.webp"
+        "imagePath": "/images/theme-banners/gorod.webp"
     },
 
     "Бизнес":
     {
         "description": "Конференции, презентации, выставки и изменения в локальном законодательстве для деловой прослойки.",
-        "imagePath": "/images/theme-banners/business.webp"
+        "imagePath": "/images/theme-banners/biznes.webp"
     },
 
     "Спокойные новости":
     {
         "description": "Мёд на душу, становящийся причиной покоя и гордости за такой родной сердцу уголок.",
-        "imagePath": "/images/theme-banners/tranquility.webp"
+        "imagePath": "/images/theme-banners/spokojnije-nowosti.webp"
     }
 }

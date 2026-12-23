@@ -1,19 +1,36 @@
 .theme-banner {
     position: relative;
-    padding: var(--unit-8) var(--unit-7);
+    padding: var(--unit-7);
 
-    display: grid;
-    gap: var(--unit-6);
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    aspect-ratio: 8 / 3;
 }
 
 .theme-banner__hgroup {
+    width: 100%;
+    max-width: 560px;
+
+    padding: var(--unit-5);
+    border-radius: var(--unit-2);
+
     grid-column-start: 2;
     grid-column-end: 4;
+    
+    color: var(--text-light);
+    background-color: var(--bg-brand);
 }
 
 .theme-banner__h1 {
-    margin-bottom: var(--unit-3);
+    margin-bottom: var(--unit-2);
 }
 
 #theme-banner-button {
