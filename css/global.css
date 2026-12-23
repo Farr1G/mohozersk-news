@@ -260,6 +260,16 @@ textarea {
     justify-content: center;
 }
 
+.button_disabled {
+    filter: saturate(10%);
+    pointer-events: none;
+    color: #ffffff80;
+}
+
+.button_secondary.button_disabled {
+    color: #00000080;
+}
+
 .button_m,
 .input__field_m {
     padding: var(--unit-1) var(--unit-2);

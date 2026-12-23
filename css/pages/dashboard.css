@@ -252,6 +252,10 @@
     margin-bottom: var(--unit-1);
 }
 
+.button_block-controls {
+    height: var(--unit-5);
+    padding: var(--unit-1);
+}
 
 .editor_block-name {
     flex: 1;
