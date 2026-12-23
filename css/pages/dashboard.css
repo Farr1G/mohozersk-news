@@ -256,8 +256,16 @@
 .editor_block-name {
     flex: 1;
     margin-top: auto;
+    font-style: italic;
+    font-size: 18px;
 }
 
 .editor__input {
     margin-top: var(--unit-1);
+}
+
+.editor__fields{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--unit-3);
 }
