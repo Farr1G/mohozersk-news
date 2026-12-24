@@ -38,6 +38,10 @@ function exitEditor() {
         child.classList.remove("first-by-order");
     })
 
+    document.querySelectorAll(".image-input").forEach(ImageInput => {      
+        resetImageInput(ImageInput);
+    })
+
     // Переход в экран списка статей
     renderArticlesListSection();
     EditorSection.classList.add("hidden");
@@ -169,6 +173,15 @@ async function setImageInputFile(ImageInput, filePath) {
     ImageInput.querySelector("#image-input-status").textContent = pathParts[pathParts.length - 1]; 
 }
 
+function resetImageInput(ImageInput) {
+    const ImagePreview = ImageInput.querySelector("#image-preview-image");
+    const FileInput = ImageInput.querySelector("#load-image-button");
+
+    FileInput.value = "";
+    ImagePreview.setAttribute("src", "");
+    setImageInputState(ImageInput, false);
+}
+
 function makeImageInputWork(ImageInput) {
     const ImagePreview = ImageInput.querySelector("#image-preview-image");
     const FileInput = ImageInput.querySelector("#load-image-button");
@@ -193,10 +206,7 @@ function makeImageInputWork(ImageInput) {
     // Кнопка сброса
     ResetButton.addEventListener("click", (event) => {
         event.stopPropagation();
-        
-        FileInput.value = "";
-        ImagePreview.setAttribute("src", "");
-        setImageInputState(ImageInput, false);
+        resetImageInput();
     });
 
     // Нажатие на превью позволяет загрузить изображение
