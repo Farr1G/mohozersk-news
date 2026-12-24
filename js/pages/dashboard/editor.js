@@ -33,6 +33,11 @@ function exitEditor() {
     // Очистка полей формы
     EditorForm.reset();
 
+    const LinkedArticlesContainer = document.getElementById("editor-linkedArticles-input");
+    LinkedArticlesContainer.querySelectorAll(":scope > .checkbox-container").forEach(child => {
+        child.classList.remove("first-by-order");
+    })
+
     // Переход в экран списка статей
     renderArticlesListSection();
     EditorSection.classList.add("hidden");
@@ -49,9 +54,71 @@ async function prepareEditorForEdition(id) {
 
     EditorSection.querySelector(".screen__heading").textContent = "Изменение статьи";
 
+    // Заголовок статьи
+    document.getElementById("editor-heading-input").value = article.heading;
+
+    // Тип статьи
+    const ImportanceOptions = document.getElementById("editor-importance-input").querySelectorAll("option");
+    ImportanceOptions.forEach((ImportanceOption) => {
+        ImportanceOption.selected = ImportanceOption.value === (article.importance === "l" ? "m" : article.importance);
+    })
+
     if (article.importance === "l") {
         document.getElementById("editor-isArticleOfTheDay-input").checked = true;
-        document.getElementById("editor-importance-input").value = "m"
+    }
+
+    // Теги
+    article.tags.forEach(async (tag) => {
+        const tagId = await getTagId(tag);       
+        const tagOption = document.getElementById(`tags-option-${tagId}`);
+        tagOption.checked = true;
+        tagOption.closest(".checkbox-container").classList.add("first-by-order");
+    })
+
+    // Дата публикации
+    document.getElementById("editor-publicationDate-input").value = article.publicationDate;
+
+    // Обложка
+    setImageInputFile(CoverImageInput, article.coverImage.path);
+
+    // Альтернативный текст
+    document.getElementById("editor-coverAlt-input").value = article.coverImage.altText;
+
+    // Содержимое
+    article.content.forEach(element => {
+        if (typeof(element) === "string") {
+            addParagraphToContainer(element);
+            return;
+        }
+
+        if (typeof(element) === "object") {
+            switch (element.type) {
+                case "image":
+                    addImageToContainer(element.path, element.altText);
+                    return;
+
+                case "subheading":
+                    addSubheadingToContainer(element.heading);
+                    return;
+
+                case "warning":
+                    addWarningToContainer(element.heading, element.description);
+                    return;
+            
+                default:
+                    console.error(`Было получено неизвестное содержимое статьи: тип "${typeof(element)}", "${element.type}"`, element);
+                    return;;
+            }
+        }
+    })
+
+    // Связанные статьи
+    if (article.linkedArticles) {
+        article.linkedArticles.forEach((linkedArticleId) => {
+            const linkedArticleOption = document.getElementById(`article-option-${linkedArticleId}`);
+            linkedArticleOption.checked = true;
+            linkedArticleOption.closest(".checkbox-container").classList.add("first-by-order");
+        })
     }
 }
 
@@ -77,22 +144,33 @@ async function editArticle (id, article) {
 // ОБЛОЖКА
 // https://dev.to/michaelburrows/preview-selected-image-in-a-input-type-file-using-javascript-k5j
 
+// Смена состояния между пустым (false) и заполненным изображением (true)
+function setImageInputState(ImageInput, hasImage) {
+    const ResetButton = ImageInput.querySelector("#reset-image-button");
+    const FakeButton = ImageInput.querySelector("#fake-load-button");
+
+
+    ImageInput.querySelector(".image-input__placeholder").classList.toggle("hidden", hasImage);
+    ImageInput.querySelector(".image-input__img").classList.toggle("hidden", !hasImage);
+    ImageInput.querySelector(".image-input__preview").classList.toggle("image-input__preview_empty", !hasImage);
+    ResetButton.classList.toggle("hidden", !hasImage);
+
+    FakeButton.textContent = hasImage ? "Заменить файл" : "Выбрать файл";
+    ImageInput.querySelector("#image-input-status").textContent = hasImage ? "Файл загружен" : "Файл не выбран";
+};
+
+async function setImageInputFile(ImageInput, filePath) {
+    const ImagePreview = ImageInput.querySelector("#image-preview-image");
+    ImagePreview.setAttribute("src", filePath);
+
+    setImageInputState(ImageInput, true);
+}
+
 function makeImageInputWork(ImageInput) {
     const ImagePreview = ImageInput.querySelector("#image-preview-image");
     const FileInput = ImageInput.querySelector("#load-image-button");
     const ResetButton = ImageInput.querySelector("#reset-image-button");
     const FakeButton = ImageInput.querySelector("#fake-load-button");
-
-    // Смена состояния между пустым (false) и заполненным изображением (true)
-    function setImageInputState(hasImage) {
-        ImageInput.querySelector(".image-input__placeholder").classList.toggle("hidden", hasImage);
-        ImageInput.querySelector(".image-input__img").classList.toggle("hidden", !hasImage);
-        ImageInput.querySelector(".image-input__preview").classList.toggle("image-input__preview_empty", !hasImage);
-        ResetButton.classList.toggle("hidden", !hasImage);
-
-        FakeButton.textContent = hasImage ? "Заменить файл" : "Выбрать файл";
-        ImageInput.querySelector("#image-input-status").textContent = hasImage ? "Файл загружен" : "Файл не выбран";
-    };
 
     // Поведение псведо-кнопки загрузки
     FileInput.addEventListener("change", () => {
@@ -104,7 +182,7 @@ function makeImageInputWork(ImageInput) {
         fileReader.readAsDataURL(files);
         fileReader.addEventListener("load", function () {
             ImagePreview.setAttribute("src", this.result);
-            setImageInputState(true);     
+            setImageInputState(ImageInput, true);     
             ImageInput.querySelector("#image-input-status").textContent = files.name; 
         });
     });
@@ -115,7 +193,7 @@ function makeImageInputWork(ImageInput) {
         
         FileInput.value = "";
         ImagePreview.setAttribute("src", "");
-        setImageInputState(false);
+        setImageInputState(ImageInput, false);
     });
 
     // Нажатие на превью позволяет загрузить изображение
@@ -151,6 +229,16 @@ makeImageInputWork(CoverImageInput);
         Option.querySelector("label").setAttribute("for", `article-option-${id}`)
 
         LinkedArticlesContainer.append(Option);
+
+        LinkedArticlesContainer.querySelector(`#article-option-${id}`).addEventListener("change", (event) => {
+            const CheckboxContainer = event.currentTarget.closest(".checkbox-container");           
+            
+            if (event.currentTarget.checked) {
+                CheckboxContainer.classList.add("first-by-order");
+            } else {
+                CheckboxContainer.classList.remove("first-by-order");
+            }
+        })
     }
 
 })();
@@ -195,17 +283,23 @@ function addSubheadingToContainer(text) {
     EditorContainer.append(Subheading);
 }
 
-function addImageToContainer(image, altText) {
+function addImageToContainer(imagePath, altText) {
     const ImageTemplate = document.getElementById("editor-image-template");
     const Image = ImageTemplate.content.cloneNode(true);
 
-    image = image || ""; // ???
+    imagePath = imagePath || null;
     altText = altText || "";
 
     // Заполнение полей
 
     makeButtonsWorkIn(Image.querySelector(".editor__block"));    
-    makeImageInputWork(Image.querySelector(".image-input"))
+    makeImageInputWork(Image.querySelector(".image-input"));
+
+    if (imagePath) {
+        setImageInputFile(Image.querySelector(".image-input"), imagePath);
+    }
+
+    Image.querySelector(".editor__altText").value = altText;
     
     EditorContainer.append(Image);
 }
@@ -218,6 +312,8 @@ function addWarningToContainer(heading, description) {
     description = description || "";
 
     // Заполнение полей
+    Warning.querySelector(".editor__warning-heading").value = heading;
+    Warning.querySelector(".editor__warning-description").value = description;
 
     makeButtonsWorkIn(Warning.querySelector(".editor__block"));    
     
