@@ -164,6 +164,9 @@ async function setImageInputFile(ImageInput, filePath) {
     ImagePreview.setAttribute("src", filePath);
 
     setImageInputState(ImageInput, true);
+
+    pathParts = filePath.split("/");
+    ImageInput.querySelector("#image-input-status").textContent = pathParts[pathParts.length - 1]; 
 }
 
 function makeImageInputWork(ImageInput) {
