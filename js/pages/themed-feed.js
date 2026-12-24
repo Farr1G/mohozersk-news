@@ -20,9 +20,10 @@ function getThemeFromURL () {
 function renderThemedArticles(articles) {
     const Main = document.querySelector("main");
 
-    articles.forEach((article) => {
+    for (let id = articles.length - 1; id >= 0; id--) {
+        const article = articles[id];
         renderCard(article, CARD_TYPES.M, Main);
-    });
+    }
 }
 
 async function renderThemeBanner(theme) {
