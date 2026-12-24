@@ -33,14 +33,11 @@ function exitEditor() {
     // Очистка полей формы
     EditorForm.reset();
 
-    const LinkedArticlesContainer = document.getElementById("editor-linkedArticles-input");
-    LinkedArticlesContainer.querySelectorAll(":scope > .checkbox-container").forEach(child => {
-        child.classList.remove("first-by-order");
-    })
+    document.querySelectorAll("#editor-linkedArticles-input > .checkbox-container").forEach(child => child.classList.remove("first-by-order"));
 
-    document.querySelectorAll(".image-input").forEach(ImageInput => {      
-        resetImageInput(ImageInput);
-    })
+    document.querySelectorAll(".image-input").forEach(ImageInput => resetImageInput(ImageInput));
+
+    document.querySelectorAll(".editor__blocks > .editor__block").forEach(Block => Block.remove());
 
     // Переход в экран списка статей
     renderArticlesListSection();
