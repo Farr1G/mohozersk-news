@@ -341,7 +341,6 @@ textarea {
 .input__field {
     width: 100%;
     min-height: 1lh;
-    max-height: 8lh;
     field-sizing: content;
     
     margin-top: var(--unit-2);
