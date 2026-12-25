@@ -21,8 +21,8 @@ function renderColumns (columns, hasMainColumn) {
 
 function prepareColumns (articles, hasMainColumn) {
     const FILLING_REQUIREMENTS = {
-        "ASIDE_COLUMN": 12,
-        "MAIN_COLUMN": hasMainColumn ? 9 : 0
+        "ASIDE_COLUMN": 9,
+        "MAIN_COLUMN": hasMainColumn ? 6 : 0
     };
     const AsideColumn = [];
     const MainColumn = [];
