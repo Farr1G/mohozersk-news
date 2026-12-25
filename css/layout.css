@@ -1,3 +1,10 @@
+body {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
 /* HEADER */
 
 .header {
@@ -121,6 +128,8 @@
 /* MAIN & ASIDE */
 
 .container {
+    flex-grow: 1;
+
     padding: var(--unit-7);
 
     display: grid;
@@ -130,6 +139,7 @@
 }
 
 .main {
+    flex-grow: 1;
     grid-column: span 3;
 
     display: grid;

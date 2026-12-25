@@ -3,11 +3,6 @@
     padding: var(--unit-8);
 }
 
-.footer {
-    position: absolute;
-    bottom: 0;
-}
-
 .main__h1 {
     margin-bottom: var(--unit-2);
 }
