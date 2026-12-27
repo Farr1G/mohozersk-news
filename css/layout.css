@@ -125,6 +125,10 @@ body {
     filter: brightness(0) saturate(100%) invert(88%) sepia(3%) saturate(0%) hue-rotate(117deg) brightness(95%) contrast(83%);
 }
 
+.socials_footer {
+    align-items: start;
+}
+
 /* MAIN & ASIDE */
 
 .container {

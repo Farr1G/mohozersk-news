@@ -203,7 +203,7 @@ function makeImageInputWork(ImageInput) {
     // Кнопка сброса
     ResetButton.addEventListener("click", (event) => {
         event.stopPropagation();
-        resetImageInput();
+        resetImageInput(ImageInput);
     });
 
     // Нажатие на превью позволяет загрузить изображение
